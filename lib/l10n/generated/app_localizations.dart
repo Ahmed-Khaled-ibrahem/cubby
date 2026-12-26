@@ -481,6 +481,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{side}: half turn'**
   String turnHalf(String side);
+
+  /// No description provided for @viewFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'Show one side at a time'**
+  String get viewFlat;
+
+  /// No description provided for @view3d.
+  ///
+  /// In en, this message translates to:
+  /// **'Show in 3D'**
+  String get view3d;
+
+  /// No description provided for @previousSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous side'**
+  String get previousSide;
+
+  /// No description provided for @nextSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Next side'**
+  String get nextSide;
 }
 
 class _AppLocalizationsDelegate

@@ -4,11 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/cube_backdrop.dart';
 import '../../cube/cube.dart';
 import '../../cube/cube_cubit.dart';
+import '../../l10n/cube_texts.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../settings/preferred_cube_view.dart';
 import 'solution_controls.dart';
 import 'solution_cubit.dart';
-import 'solve_texts.dart';
+import 'solve_cube_view.dart';
 import 'turn_strip.dart';
 
 /// Plays a solution step by step, so it can be copied onto a real cube.
@@ -50,12 +50,7 @@ class _SolutionView extends StatelessWidget {
     final current = position < turns.length ? turns[position] : null;
     return Column(
       children: [
-        Expanded(
-          child: PreferredCubeView(
-            canTurnLayers: false,
-            hint: isTurning ? null : current,
-          ),
-        ),
+        Expanded(child: SolveCubeView(hint: isTurning ? null : current)),
         _StepText(turn: current, position: position, total: turns.length),
         const SizedBox(height: 12),
         TurnStrip(turns: turns, position: position),

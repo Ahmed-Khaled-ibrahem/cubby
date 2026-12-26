@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../cube/cube.dart';
+import '../../l10n/cube_texts.dart';
 import '../../l10n/generated/app_localizations.dart';
-import 'solve_texts.dart';
 
 /// The six colors to paint with, each showing how many stickers it still
 /// needs.

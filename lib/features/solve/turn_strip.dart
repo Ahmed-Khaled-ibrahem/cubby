@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../../cube/cube.dart';
-import 'solve_texts.dart';
+import '../../l10n/cube_texts.dart';
 
 /// All turns of a solution in notation, scrolling to keep the current one in
 /// the middle.

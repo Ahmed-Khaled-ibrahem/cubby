@@ -14,6 +14,8 @@ enum TurnSpeed {
   final double factor;
 }
 
+enum CubeViewMode { threeD, flat }
+
 class SettingsState {
   const SettingsState({
     this.language = AppLanguage.system,
@@ -21,6 +23,7 @@ class SettingsState {
     this.look = CubeLook.glossy,
     this.turnSpeed = TurnSpeed.normal,
     this.haptics = true,
+    this.viewMode = CubeViewMode.threeD,
   });
 
   /// Values that are missing or no longer exist fall back to their defaults.
@@ -34,6 +37,7 @@ class SettingsState {
       look: read('look', CubeLook.values, defaults.look),
       turnSpeed: read('turnSpeed', TurnSpeed.values, defaults.turnSpeed),
       haptics: json['haptics'] as bool? ?? defaults.haptics,
+      viewMode: read('viewMode', CubeViewMode.values, defaults.viewMode),
     );
   }
 
@@ -43,18 +47,23 @@ class SettingsState {
   final TurnSpeed turnSpeed;
   final bool haptics;
 
+  /// How the cube is shown while solving.
+  final CubeViewMode viewMode;
+
   SettingsState copyWith({
     AppLanguage? language,
     ThemeMode? themeMode,
     CubeLook? look,
     TurnSpeed? turnSpeed,
     bool? haptics,
+    CubeViewMode? viewMode,
   }) => SettingsState(
     language: language ?? this.language,
     themeMode: themeMode ?? this.themeMode,
     look: look ?? this.look,
     turnSpeed: turnSpeed ?? this.turnSpeed,
     haptics: haptics ?? this.haptics,
+    viewMode: viewMode ?? this.viewMode,
   );
 
   Map<String, dynamic> toJson() => {
@@ -63,5 +72,6 @@ class SettingsState {
     'look': look.name,
     'turnSpeed': turnSpeed.name,
     'haptics': haptics,
+    'viewMode': viewMode.name,
   };
 }

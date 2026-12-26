@@ -1,9 +1,9 @@
-import '../../cube/cube.dart';
-import '../../cube/solver/cube_problem.dart';
-import '../../l10n/generated/app_localizations.dart';
+import '../cube/cube.dart';
+import '../cube/solver/cube_problem.dart';
+import 'generated/app_localizations.dart';
 
 /// Wording for the things that come out of the cube model.
-extension SolveTexts on AppLocalizations {
+extension CubeTexts on AppLocalizations {
   String colorName(CubeFace color) => switch (color) {
     CubeFace.u => colorWhite,
     CubeFace.r => colorRed,
@@ -23,16 +23,18 @@ extension SolveTexts on AppLocalizations {
     CubeProblem.noSolution => problemNoSolution,
   };
 
+  String sideName(CubeFace face) => switch (face) {
+    CubeFace.u => sideU,
+    CubeFace.r => sideR,
+    CubeFace.f => sideF,
+    CubeFace.d => sideD,
+    CubeFace.l => sideL,
+    CubeFace.b => sideB,
+  };
+
   /// Describes a turn of [face] in plain words.
   String turn(CubeFace face, int clockwiseQuarters) {
-    final side = switch (face) {
-      CubeFace.u => sideU,
-      CubeFace.r => sideR,
-      CubeFace.f => sideF,
-      CubeFace.d => sideD,
-      CubeFace.l => sideL,
-      CubeFace.b => sideB,
-    };
+    final side = sideName(face);
     return switch (clockwiseQuarters) {
       1 => turnClockwise(side),
       2 => turnHalf(side),

@@ -63,5 +63,9 @@
   "stepOf": "الخطوة {current} من {total}",
   "turnClockwise": "{side}: ربع لفة مع عقارب الساعة",
   "turnCounterclockwise": "{side}: ربع لفة عكس عقارب الساعة",
-  "turnHalf": "{side}: نصف لفة"
+  "turnHalf": "{side}: نصف لفة",
+  "viewFlat": "عرض وجه واحد في كل مرة",
+  "view3d": "عرض ثلاثي الأبعاد",
+  "previousSide": "الوجه السابق",
+  "nextSide": "الوجه التالي"
 }

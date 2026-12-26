@@ -222,4 +222,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String turnHalf(String side) {
     return '$side: half turn';
   }
+
+  @override
+  String get viewFlat => 'Show one side at a time';
+
+  @override
+  String get view3d => 'Show in 3D';
+
+  @override
+  String get previousSide => 'Previous side';
+
+  @override
+  String get nextSide => 'Next side';
 }

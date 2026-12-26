@@ -226,4 +226,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String turnHalf(String side) {
     return '$side: نصف لفة';
   }
+
+  @override
+  String get viewFlat => 'عرض وجه واحد في كل مرة';
+
+  @override
+  String get view3d => 'عرض ثلاثي الأبعاد';
+
+  @override
+  String get previousSide => 'الوجه السابق';
+
+  @override
+  String get nextSide => 'الوجه التالي';
 }

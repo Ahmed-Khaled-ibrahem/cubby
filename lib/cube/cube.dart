@@ -89,6 +89,9 @@ class Facelet {
         for (var col = 0; col < 3; col++) _at(face, row, col),
   ]);
 
+  /// The index in [all] of the first of the nine facelets of [face].
+  static int firstOf(CubeFace face) => face.index * 9;
+
   /// The index in [all] of the facelet at [position] facing [normal].
   static int indexAt(GridVector position, GridVector normal) =>
       _indexOf[(position, normal)]!;

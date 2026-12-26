@@ -4,13 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/cube_backdrop.dart';
 import '../../cube/cube.dart';
 import '../../cube/cube_cubit.dart';
+import '../../l10n/cube_texts.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../settings/preferred_cube_view.dart';
 import '../settings/settings_cubit.dart';
 import 'color_palette.dart';
 import 'paint_cubit.dart';
 import 'solution_screen.dart';
-import 'solve_texts.dart';
+import 'solve_cube_view.dart';
 
 /// Where the user copies the colors of a real cube.
 class PaintScreen extends StatelessWidget {
@@ -56,12 +56,7 @@ class _PaintView extends StatelessWidget {
         body: SafeArea(
           child: Column(
             children: [
-              Expanded(
-                child: PreferredCubeView(
-                  canTurnLayers: false,
-                  onStickerTap: cubit.paint,
-                ),
-              ),
+              Expanded(child: SolveCubeView(onStickerTap: cubit.paint)),
               const _PaintPanel(),
             ],
           ),

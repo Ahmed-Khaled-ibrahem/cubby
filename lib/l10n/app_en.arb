@@ -101,5 +101,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "viewFlat": "Show one side at a time",
+  "view3d": "Show in 3D",
+  "previousSide": "Previous side",
+  "nextSide": "Next side"
 }

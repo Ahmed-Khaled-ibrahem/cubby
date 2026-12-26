@@ -18,6 +18,8 @@ class SettingsCubit extends HydratedCubit<SettingsState> {
 
   void setHaptics(bool value) => emit(state.copyWith(haptics: value));
 
+  void setViewMode(CubeViewMode value) => emit(state.copyWith(viewMode: value));
+
   @override
   SettingsState fromJson(Map<String, dynamic> json) =>
       SettingsState.fromJson(json);
