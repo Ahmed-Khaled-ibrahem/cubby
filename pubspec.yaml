@@ -38,6 +38,11 @@ dependencies:
   flutter_scene: ^0.25.1
   flutter_bloc: ^9.1.4
   vector_math: ^2.4.4
+  hydrated_bloc: ^11.0.2
+  path_provider: ^2.1.7
+  flutter_localizations:
+    sdk: flutter
+  intl: any
 
 dev_dependencies:
   flutter_test:
@@ -60,6 +65,9 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # Generates AppLocalizations from lib/l10n/*.arb.
+  generate: true
 
   # To add assets to your application, add an assets section, like this:
   # assets:
