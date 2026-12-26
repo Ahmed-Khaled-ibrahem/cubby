@@ -73,7 +73,7 @@ class CubeStage {
     _model.showStickers(cube);
   }
 
-  void turnLayer(int axis, int layer, double angle) =>
+  void turnLayer(int axis, int? layer, double angle) =>
       _model.turnLayer(axis, layer, angle);
 
   /// The index of the sticker at [position], or null beside the cube.

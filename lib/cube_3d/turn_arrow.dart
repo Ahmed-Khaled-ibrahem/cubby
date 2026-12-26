@@ -31,7 +31,7 @@ class TurnArrow {
       1 => Matrix4.identity(),
       _ => Matrix4.rotationX(pi / 2),
     };
-    final offset = Vector3.zero()..[turn.axis] = turn.layer.toDouble();
+    final offset = Vector3.zero()..[turn.axis] = (turn.layer ?? 0).toDouble();
     node.localTransform =
         Matrix4.translation(offset) *
                 toAxis *

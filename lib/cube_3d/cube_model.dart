@@ -84,12 +84,13 @@ class CubeModel {
     }
   }
 
-  /// Shows one layer turned by [angle] radians.
-  void turnLayer(int axis, int layer, double angle) {
+  /// Shows one layer, or the whole cube if [layer] is null, turned by [angle]
+  /// radians.
+  void turnLayer(int axis, int? layer, double angle) {
     final rotation = Matrix4.identity()
       ..rotate(Vector3.zero()..[axis] = 1, angle);
     for (final MapEntry(key: position, value: node) in _slots.entries) {
-      if (position[axis] != layer) continue;
+      if (layer != null && position[axis] != layer) continue;
       node.localTransform =
           rotation * Matrix4.translation(_vector(position)) as Matrix4;
     }

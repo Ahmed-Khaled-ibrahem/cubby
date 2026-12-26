@@ -24,13 +24,16 @@ extension GridVectorAxes on GridVector {
   };
 }
 
-/// A turn of one layer.
+/// A turn of one layer, or of the whole cube.
 ///
-/// [axis] is 0, 1 or 2 for x, y or z and [layer] is -1, 0 or 1 along it.
+/// [axis] is 0, 1 or 2 for x, y or z and [layer] is -1, 0 or 1 along it, or
+/// null for all three.
 /// [quarters] counts quarter turns in the direction of
 /// [GridVectorAxes.quarterTurned].
 class LayerTurn {
   const LayerTurn(this.axis, this.layer, this.quarters);
+
+  const LayerTurn.wholeCube(this.axis, this.quarters) : layer = null;
 
   /// A clockwise turn of [face], as seen when looking at it.
   factory LayerTurn.face(CubeFace face, {int clockwise = 1}) => switch (face) {
@@ -43,21 +46,28 @@ class LayerTurn {
   };
 
   final int axis;
-  final int layer;
+  final int? layer;
   final int quarters;
 
-  /// Reads a face turn in the usual notation: `R`, `R'` or `R2`.
+  /// Reads a turn in the usual notation: `R`, `R'` or `R2` for a face, and `x`,
+  /// `y` or `z` for the whole cube, which follow `R`, `U` and `F`.
   factory LayerTurn.parse(String notation) {
-    final face = CubeFace.values.byName(notation[0].toLowerCase());
     final clockwise = switch (notation.substring(1)) {
       "'" => -1,
       '2' => 2,
       _ => 1,
     };
+    final wholeCubeAxis = 'xyz'.indexOf(notation[0]);
+    if (wholeCubeAxis >= 0) {
+      return LayerTurn.wholeCube(wholeCubeAxis, -clockwise);
+    }
+    final face = CubeFace.values.byName(notation[0].toLowerCase());
     return LayerTurn.face(face, clockwise: clockwise);
   }
 
-  /// The face that turns, or null for a middle layer.
+  bool get isWholeCube => layer == null;
+
+  /// The face that turns, or null for a middle layer or the whole cube.
   CubeFace? get face => switch ((axis, layer)) {
     (0, 1) => CubeFace.r,
     (0, -1) => CubeFace.l,
@@ -68,10 +78,13 @@ class LayerTurn {
     _ => null,
   };
 
-  /// Clockwise quarter turns as seen when looking at [face]: 1, 2 or 3.
-  int get clockwiseQuarters => -layer * quarters % 4;
+  /// Clockwise quarter turns: 1, 2 or 3. As seen when looking at [face], or
+  /// from the right, top or front for the whole cube.
+  int get clockwiseQuarters => -(layer ?? 1) * quarters % 4;
 
-  LayerTurn get inverse => LayerTurn(axis, layer, -quarters);
+  LayerTurn get inverse => withQuarters(-quarters);
+
+  LayerTurn withQuarters(int value) => LayerTurn(axis, layer, value);
 }
 
 /// Where a sticker sits: the cubie's position and the way the sticker faces.
@@ -165,18 +178,26 @@ class Cube {
   static List<CubeFace?> _quarterTurned(
     List<CubeFace?> stickers,
     int axis,
-    int layer,
+    int? layer,
   ) {
-    final result = List.of(stickers);
+    final sources = _sources[(axis, layer)] ??= _findSources(axis, layer);
+    return [for (final source in sources) stickers[source]];
+  }
+
+  /// For every quarter turn used so far: where each sticker comes from.
+  static final Map<(int axis, int? layer), List<int>> _sources = {};
+
+  static List<int> _findSources(int axis, int? layer) {
+    final sources = List.generate(54, (i) => i);
     for (final (i, facelet) in Facelet.all.indexed) {
-      if (facelet.position[axis] != layer) continue;
+      if (layer != null && facelet.position[axis] != layer) continue;
       final target = Facelet.indexAt(
         facelet.position.quarterTurned(axis),
         facelet.normal.quarterTurned(axis),
       );
-      result[target] = stickers[i];
+      sources[target] = i;
     }
-    return result;
+    return sources;
   }
 }
 
