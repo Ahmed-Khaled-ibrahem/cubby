@@ -1,0 +1,147 @@
+import 'dart:math';
+
+/// The six faces, in the order used by the standard facelet string (URFDLB).
+enum CubeFace { u, r, f, d, l, b }
+
+/// A point or direction on the cube's integer grid.
+///
+/// The cube is centered on the origin: +x is right, +y is up and +z is front.
+typedef GridVector = (int x, int y, int z);
+
+extension GridVectorAxes on GridVector {
+  int operator [](int axis) => switch (axis) {
+    0 => $1,
+    1 => $2,
+    _ => $3,
+  };
+
+  /// Turned a quarter around [axis], counter-clockwise when looking from the
+  /// positive end of the axis towards the origin.
+  GridVector quarterTurned(int axis) => switch (axis) {
+    0 => ($1, -$3, $2),
+    1 => ($3, $2, -$1),
+    _ => (-$2, $1, $3),
+  };
+}
+
+/// A turn of one layer.
+///
+/// [axis] is 0, 1 or 2 for x, y or z and [layer] is -1, 0 or 1 along it.
+/// [quarters] counts quarter turns in the direction of
+/// [GridVectorAxes.quarterTurned].
+class LayerTurn {
+  const LayerTurn(this.axis, this.layer, this.quarters);
+
+  /// A clockwise turn of [face], as seen when looking at it.
+  factory LayerTurn.face(CubeFace face, {int clockwise = 1}) => switch (face) {
+    CubeFace.u => LayerTurn(1, 1, -clockwise),
+    CubeFace.d => LayerTurn(1, -1, clockwise),
+    CubeFace.r => LayerTurn(0, 1, -clockwise),
+    CubeFace.l => LayerTurn(0, -1, clockwise),
+    CubeFace.f => LayerTurn(2, 1, -clockwise),
+    CubeFace.b => LayerTurn(2, -1, clockwise),
+  };
+
+  final int axis;
+  final int layer;
+  final int quarters;
+
+  LayerTurn get inverse => LayerTurn(axis, layer, -quarters);
+}
+
+/// Where a sticker sits: the cubie's position and the way the sticker faces.
+class Facelet {
+  const Facelet(this.position, this.normal);
+
+  final GridVector position;
+  final GridVector normal;
+
+  /// All 54 facelets. Each face takes nine in reading order, with the faces in
+  /// [CubeFace] order.
+  static final List<Facelet> all = List.unmodifiable([
+    for (final face in CubeFace.values)
+      for (var row = 0; row < 3; row++)
+        for (var col = 0; col < 3; col++) _at(face, row, col),
+  ]);
+
+  static Facelet _at(CubeFace face, int row, int col) => switch (face) {
+    CubeFace.u => Facelet((col - 1, 1, row - 1), (0, 1, 0)),
+    CubeFace.r => Facelet((1, 1 - row, 1 - col), (1, 0, 0)),
+    CubeFace.f => Facelet((col - 1, 1 - row, 1), (0, 0, 1)),
+    CubeFace.d => Facelet((col - 1, -1, 1 - row), (0, -1, 0)),
+    CubeFace.l => Facelet((-1, 1 - row, col - 1), (-1, 0, 0)),
+    CubeFace.b => Facelet((1 - col, 1 - row, -1), (0, 0, -1)),
+  };
+}
+
+/// An immutable 3x3 cube: the color on each of its 54 facelets.
+///
+/// Colors are named after the face they belong to on a solved cube.
+class Cube {
+  Cube(List<CubeFace> stickers)
+    : assert(stickers.length == 54),
+      stickers = List.unmodifiable(stickers);
+
+  static final Cube solved = Cube([
+    for (final face in CubeFace.values)
+      for (var i = 0; i < 9; i++) face,
+  ]);
+
+  /// Indexed like [Facelet.all].
+  final List<CubeFace> stickers;
+
+  /// Whether every face shows one color, however the whole cube is held.
+  bool get isSolved {
+    for (var i = 0; i < 54; i++) {
+      if (stickers[i] != stickers[i - i % 9]) return false;
+    }
+    return true;
+  }
+
+  Cube turned(LayerTurn turn) {
+    var result = stickers;
+    for (var i = 0; i < turn.quarters % 4; i++) {
+      result = _quarterTurned(result, turn.axis, turn.layer);
+    }
+    return Cube(result);
+  }
+
+  static final Map<(GridVector, GridVector), int> _indexOf = {
+    for (final (i, facelet) in Facelet.all.indexed)
+      (facelet.position, facelet.normal): i,
+  };
+
+  static List<CubeFace> _quarterTurned(
+    List<CubeFace> stickers,
+    int axis,
+    int layer,
+  ) {
+    final result = List.of(stickers);
+    for (final (i, facelet) in Facelet.all.indexed) {
+      if (facelet.position[axis] != layer) continue;
+      final target =
+          _indexOf[(
+            facelet.position.quarterTurned(axis),
+            facelet.normal.quarterTurned(axis),
+          )]!;
+      result[target] = stickers[i];
+    }
+    return result;
+  }
+}
+
+/// Random face turns that never turn the same axis twice in a row.
+List<LayerTurn> randomScramble({int length = 20, Random? random}) {
+  final rng = random ?? Random();
+  final turns = <LayerTurn>[];
+  while (turns.length < length) {
+    final face = CubeFace.values[rng.nextInt(6)];
+    final turn = LayerTurn.face(
+      face,
+      clockwise: const [1, -1, 2][rng.nextInt(3)],
+    );
+    if (turns.isNotEmpty && turns.last.axis == turn.axis) continue;
+    turns.add(turn);
+  }
+  return turns;
+}
