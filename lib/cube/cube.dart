@@ -46,6 +46,31 @@ class LayerTurn {
   final int layer;
   final int quarters;
 
+  /// Reads a face turn in the usual notation: `R`, `R'` or `R2`.
+  factory LayerTurn.parse(String notation) {
+    final face = CubeFace.values.byName(notation[0].toLowerCase());
+    final clockwise = switch (notation.substring(1)) {
+      "'" => -1,
+      '2' => 2,
+      _ => 1,
+    };
+    return LayerTurn.face(face, clockwise: clockwise);
+  }
+
+  /// The face that turns, or null for a middle layer.
+  CubeFace? get face => switch ((axis, layer)) {
+    (0, 1) => CubeFace.r,
+    (0, -1) => CubeFace.l,
+    (1, 1) => CubeFace.u,
+    (1, -1) => CubeFace.d,
+    (2, 1) => CubeFace.f,
+    (2, -1) => CubeFace.b,
+    _ => null,
+  };
+
+  /// Clockwise quarter turns as seen when looking at [face]: 1, 2 or 3.
+  int get clockwiseQuarters => -layer * quarters % 4;
+
   LayerTurn get inverse => LayerTurn(axis, layer, -quarters);
 }
 
@@ -64,6 +89,15 @@ class Facelet {
         for (var col = 0; col < 3; col++) _at(face, row, col),
   ]);
 
+  /// The index in [all] of the facelet at [position] facing [normal].
+  static int indexAt(GridVector position, GridVector normal) =>
+      _indexOf[(position, normal)]!;
+
+  static final Map<(GridVector, GridVector), int> _indexOf = {
+    for (final (i, facelet) in all.indexed)
+      (facelet.position, facelet.normal): i,
+  };
+
   static Facelet _at(CubeFace face, int row, int col) => switch (face) {
     CubeFace.u => Facelet((col - 1, 1, row - 1), (0, 1, 0)),
     CubeFace.r => Facelet((1, 1 - row, 1 - col), (1, 0, 0)),
@@ -76,9 +110,10 @@ class Facelet {
 
 /// An immutable 3x3 cube: the color on each of its 54 facelets.
 ///
-/// Colors are named after the face they belong to on a solved cube.
+/// Colors are named after the face they belong to on a solved cube. A color is
+/// null while it is not known yet, on a cube that is still being painted.
 class Cube {
-  Cube(List<CubeFace> stickers)
+  Cube(List<CubeFace?> stickers)
     : assert(stickers.length == 54),
       stickers = List.unmodifiable(stickers);
 
@@ -87,11 +122,29 @@ class Cube {
       for (var i = 0; i < 9; i++) face,
   ]);
 
+  /// Only the centers have a color, held with white up and green in front.
+  static final Cube unpainted = Cube([
+    for (final face in CubeFace.values)
+      for (var i = 0; i < 9; i++) i == _centerOffset ? face : null,
+  ]);
+
+  static const _centerOffset = 4;
+
+  static bool isCenter(int index) => index % 9 == _centerOffset;
+
   /// Indexed like [Facelet.all].
-  final List<CubeFace> stickers;
+  final List<CubeFace?> stickers;
+
+  bool get isComplete => !stickers.contains(null);
+
+  int count(CubeFace? color) => stickers.where((s) => s == color).length;
+
+  Cube painted(int index, CubeFace? color) =>
+      Cube(List.of(stickers)..[index] = color);
 
   /// Whether every face shows one color, however the whole cube is held.
   bool get isSolved {
+    if (!isComplete) return false;
     for (var i = 0; i < 54; i++) {
       if (stickers[i] != stickers[i - i % 9]) return false;
     }
@@ -106,24 +159,18 @@ class Cube {
     return Cube(result);
   }
 
-  static final Map<(GridVector, GridVector), int> _indexOf = {
-    for (final (i, facelet) in Facelet.all.indexed)
-      (facelet.position, facelet.normal): i,
-  };
-
-  static List<CubeFace> _quarterTurned(
-    List<CubeFace> stickers,
+  static List<CubeFace?> _quarterTurned(
+    List<CubeFace?> stickers,
     int axis,
     int layer,
   ) {
     final result = List.of(stickers);
     for (final (i, facelet) in Facelet.all.indexed) {
       if (facelet.position[axis] != layer) continue;
-      final target =
-          _indexOf[(
-            facelet.position.quarterTurned(axis),
-            facelet.normal.quarterTurned(axis),
-          )]!;
+      final target = Facelet.indexAt(
+        facelet.position.quarterTurned(axis),
+        facelet.normal.quarterTurned(axis),
+      );
       result[target] = stickers[i];
     }
     return result;

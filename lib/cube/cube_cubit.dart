@@ -64,7 +64,10 @@ class CubeCubit extends Cubit<CubeState> {
     _enqueue([QueuedTurn(history.last.inverse, TurnKind.undo)]);
   }
 
-  void reset() => emit(CubeState(cube: Cube.solved));
+  void reset() => load(Cube.solved);
+
+  /// Replaces the cube, dropping queued turns and the undo history.
+  void load(Cube cube) => emit(CubeState(cube: cube));
 
   /// Applies the first queued turn, once its animation has ended.
   void completeTurn() {
