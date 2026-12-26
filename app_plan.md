@@ -28,7 +28,7 @@
 3. **Solver:** paint the cube, reject impossible cubes with a clear reason, play the solution. **Built, waiting for your phone test.**
 4. **Camera scan**, feeding the same correction screen. **Built, waiting for your phone test.**
 5. **Lessons**, "teach me on my cube", and the voice button. **Built, waiting for your phone test.**
-6. **Polish:** haptics, sounds, solved celebration, app icon (done).
+6. **Polish:** haptics, sounds, solved celebration, app icon, Arabic camera permission text on iOS. **Built, waiting for your phone test.**
 
 ## Decisions
 - **Phones:** about the past five years: Android 10 and later, iOS 15 and later.
