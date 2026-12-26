@@ -26,18 +26,6 @@ class _ScanScreenState extends State<ScanScreen> {
   bool _isCameraReady = false;
 
   @override
-  void initState() {
-    super.initState();
-    SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  }
-
-  @override
-  void dispose() {
-    SystemChrome.setPreferredOrientations([]);
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => ScanCubit(),
