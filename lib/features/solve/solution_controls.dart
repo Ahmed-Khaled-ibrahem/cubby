@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import 'solution_cubit.dart';
+import 'solution_state.dart';
 
 /// Start over, back, play and forward.
 class SolutionControls extends StatelessWidget {
@@ -12,10 +13,9 @@ class SolutionControls extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final cubit = context.read<SolutionCubit>();
-    final SolutionState(:position, :isPlaying) = context
+    final SolutionState(:hasStarted, :isPlaying) = context
         .watch<SolutionCubit>()
         .state;
-    final hasStarted = position > 0;
     final isFinished = cubit.isFinished;
     // Playback controls keep their direction in every language.
     return Directionality(

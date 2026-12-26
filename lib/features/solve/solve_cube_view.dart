@@ -7,12 +7,21 @@ import '../../l10n/generated/app_localizations.dart';
 import '../settings/preferred_cube_view.dart';
 import '../settings/settings_cubit.dart';
 import '../settings/settings_state.dart';
+import 'turn_count.dart';
 
 /// The cube while solving, in 3D or flat, with a button to switch.
 class SolveCubeView extends StatelessWidget {
-  const SolveCubeView({super.key, this.hint, this.onStickerTap});
+  const SolveCubeView({
+    super.key,
+    this.hint,
+    this.turnCount,
+    this.onStickerTap,
+  });
 
   final LayerTurn? hint;
+
+  /// A number of turns to show behind the cube.
+  final int? turnCount;
   final ValueChanged<int>? onStickerTap;
 
   @override
@@ -23,6 +32,7 @@ class SolveCubeView extends StatelessWidget {
     final isFlat = settings.viewMode == CubeViewMode.flat;
     return Stack(
       children: [
+        PositionedDirectional(top: 0, start: 16, child: TurnCount(turnCount)),
         Positioned.fill(
           child: isFlat
               ? FlatCubeView(

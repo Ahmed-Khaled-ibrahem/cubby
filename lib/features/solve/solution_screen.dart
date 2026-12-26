@@ -8,6 +8,7 @@ import '../../l10n/cube_texts.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'solution_controls.dart';
 import 'solution_cubit.dart';
+import 'solution_state.dart';
 import 'solve_cube_view.dart';
 import 'turn_strip.dart';
 
@@ -45,18 +46,43 @@ class _SolutionView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final position = context.watch<SolutionCubit>().state.position;
+    final state = context.watch<SolutionCubit>().state;
+    final position = state.position;
     final isTurning = context.select((CubeCubit cube) => cube.state.isBusy);
     final current = position < turns.length ? turns[position] : null;
     return Column(
       children: [
-        Expanded(child: SolveCubeView(hint: isTurning ? null : current)),
+        Expanded(
+          child: SolveCubeView(
+            hint: isTurning ? null : _hint(current, state),
+            turnCount: _turnCount(current, state, isTurning: isTurning),
+          ),
+        ),
         _StepText(turn: current, position: position, total: turns.length),
         const SizedBox(height: 12),
         TurnStrip(turns: turns, position: position),
         const Padding(padding: EdgeInsets.all(16), child: SolutionControls()),
       ],
     );
+  }
+
+  /// What is left to turn of the current step.
+  LayerTurn? _hint(LayerTurn? turn, SolutionState state) {
+    if (turn == null || state.isGoingBack) return null;
+    final left = turn.quarters.abs() - state.quartersDone;
+    if (left == 0) return null;
+    return LayerTurn(turn.axis, turn.layer, turn.quarters.sign * left);
+  }
+
+  /// The quarter turns the step needs, then a count of them as they are made.
+  int? _turnCount(
+    LayerTurn? turn,
+    SolutionState state, {
+    required bool isTurning,
+  }) {
+    if (turn == null || state.isGoingBack) return null;
+    if (isTurning) return state.quartersDone + 1;
+    return state.quartersDone == 0 ? turn.quarters.abs() : state.quartersDone;
   }
 }
 
