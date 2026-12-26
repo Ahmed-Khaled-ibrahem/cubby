@@ -5,11 +5,12 @@ import 'package:cuber/cuber.dart' as cuber;
 import '../cube.dart';
 import 'cube_problem.dart';
 
-/// Finds a short solution, of about 20 turns.
+/// Finds a short solution, of about 20 turns or fewer.
 ///
 /// The only place that knows about the `cuber` package.
 abstract final class FastSolver {
-  static const _searchTime = Duration(seconds: 1);
+  /// Longer searches rarely save more than one turn.
+  static const _searchTime = Duration(seconds: 2);
 
   /// What is wrong with a completely painted [cube], or null if it can be
   /// solved.
@@ -38,7 +39,9 @@ abstract final class FastSolver {
 
   static List<String>? _search(String definition) {
     final solution = cuber.Cube.from(definition)
-        .solveBest(timeout: _searchTime);
+        // By default it settles for any solution of 20 turns, even if the cube
+        // is only a few turns from solved.
+        .solveBest(targetLength: 0, timeout: _searchTime);
     if (solution == null) return null;
     return [for (final move in solution.algorithm.moves) '$move'];
   }
