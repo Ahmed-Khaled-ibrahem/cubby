@@ -533,7 +533,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanTip.
   ///
   /// In en, this message translates to:
-  /// **'Fill the grid with the cube and avoid shiny reflections.'**
+  /// **'Fill the grid with the cube and hold still. The photo is taken for you.'**
   String get scanTip;
 
   /// No description provided for @scanCheckPhoto.
@@ -595,6 +595,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get tryAgain;
+
+  /// No description provided for @scanGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it!'**
+  String get scanGotIt;
 }
 
 class _AppLocalizationsDelegate

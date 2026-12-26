@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-import 'face_camera.dart';
 import 'scan_cubit.dart';
 
 /// The shutter button, or the choice to keep the photo or take it again.

@@ -34,6 +34,7 @@
 - **Cube look:** glossy, matte or cartoon, chosen in settings. Glossy is the default.
 - **Two views while solving:** 3D, or flat with one side at a time, arrows between sides and a dimmed map of all six.
 - **Half turns** (like R2) play as two quarter turns with a pause between, counted by a large 1×, 2× behind the cube.
+- **Automatic photos:** the scan takes the photo itself once the right side fills the grid and is held still. The camera button stays as a backup.
 - **"Teach me on my cube"** is in version 1.
 - **Arabic:** Modern Standard.
 - **Voice guidance:** optional, in both languages. A button on each step reads it aloud, using the phone's own offline voices. Built with the lessons.

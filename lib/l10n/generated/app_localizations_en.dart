@@ -253,7 +253,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanTip =>
-      'Fill the grid with the cube and avoid shiny reflections.';
+      'Fill the grid with the cube and hold still. The photo is taken for you.';
 
   @override
   String get scanCheckPhoto => 'Is each sticker inside its square?';
@@ -289,4 +289,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tryAgain => 'Try again';
+
+  @override
+  String get scanGotIt => 'Got it!';
 }

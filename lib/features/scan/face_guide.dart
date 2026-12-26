@@ -1,31 +1,41 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'face_photo.dart';
+import 'face_reading.dart';
 
 /// The grid to line a side up with, drawn over the camera.
 ///
 /// The ring in the middle and the bar on top have the colors those places
 /// should have on the real cube.
 class FaceGuide extends StatelessWidget {
-  const FaceGuide({super.key, required this.middle, required this.top});
+  const FaceGuide({
+    super.key,
+    required this.middle,
+    required this.top,
+    required this.isFaceSeen,
+  });
 
   final Color middle;
   final Color top;
 
+  /// Lights up the grid, to show that the cube is in the right place.
+  final bool isFaceSeen;
+
   @override
-  Widget build(BuildContext context) =>
-      IgnorePointer(child: CustomPaint(painter: _GuidePainter(middle, top)));
+  Widget build(BuildContext context) => IgnorePointer(
+    child: CustomPaint(painter: _GuidePainter(middle, top, isFaceSeen)),
+  );
 }
 
 class _GuidePainter extends CustomPainter {
-  const _GuidePainter(this.middle, this.top);
+  const _GuidePainter(this.middle, this.top, this.isFaceSeen);
 
   final Color middle;
   final Color top;
+  final bool isFaceSeen;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final inset = size.width * FacePhoto.gridInset;
+    final inset = size.width * FaceReading.gridInset;
     final cell = (size.width - 2 * inset) / 3;
     final unit = size.width / 100;
 
@@ -58,8 +68,16 @@ class _GuidePainter extends CustomPainter {
       final isMiddle = i == 4;
       outline(
         shape,
-        isMiddle ? middle : Colors.white,
-        isMiddle ? unit * 2 : unit * 0.7,
+        isMiddle
+            ? middle
+            : isFaceSeen
+            ? Colors.lightGreenAccent
+            : Colors.white,
+        isMiddle
+            ? unit * 2
+            : isFaceSeen
+            ? unit * 1.4
+            : unit * 0.7,
       );
     }
 
@@ -73,5 +91,7 @@ class _GuidePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_GuidePainter oldDelegate) =>
-      middle != oldDelegate.middle || top != oldDelegate.top;
+      middle != oldDelegate.middle ||
+      top != oldDelegate.top ||
+      isFaceSeen != oldDelegate.isFaceSeen;
 }

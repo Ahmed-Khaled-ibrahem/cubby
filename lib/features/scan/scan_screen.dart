@@ -42,8 +42,11 @@ class _ScanScreenState extends State<ScanScreen> {
     return BlocProvider(
       create: (_) => ScanCubit(),
       child: BlocListener<ScanCubit, ScanState>(
-        listenWhen: (_, state) => state.result != null,
-        listener: (context, state) => Navigator.of(context).pop(state.result),
+        listener: (context, state) {
+          if (state.result != null) Navigator.of(context).pop(state.result);
+          final haptics = context.read<SettingsCubit>().state.haptics;
+          if (state.isAutomatic && haptics) HapticFeedback.mediumImpact();
+        },
         child: CubeBackdrop(
           child: Scaffold(
             backgroundColor: Colors.transparent,
@@ -89,6 +92,11 @@ class _Instructions extends StatelessWidget {
         : looksLike != null
         ? l10n.scanWrongSide(_inSentence(l10n, looksLike))
         : null;
+    final tip = state.photo == null
+        ? l10n.scanTip
+        : state.isAutomatic
+        ? l10n.scanGotIt
+        : l10n.scanCheckPhoto;
     return Column(
       spacing: 4,
       children: [
@@ -105,7 +113,7 @@ class _Instructions extends StatelessWidget {
           style: theme.textTheme.titleMedium,
         ),
         Text(
-          warning ?? (state.photo == null ? l10n.scanTip : l10n.scanCheckPhoto),
+          warning ?? tip,
           textAlign: TextAlign.center,
           style: TextStyle(
             color: warning == null ? null : theme.colorScheme.error,
@@ -137,11 +145,15 @@ class _Viewfinder extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            FaceCamera(onReady: onCameraReady),
+            FaceCamera(
+              onReady: onCameraReady,
+              onFrame: context.read<ScanCubit>().watch,
+            ),
             if (photo != null) RawImage(image: photo.image, fit: BoxFit.cover),
             FaceGuide(
               middle: colors[state.face]!,
               top: colors[state.faceOnTop]!,
+              isFaceSeen: state.isFaceSeen || state.isAutomatic,
             ),
           ],
         ),

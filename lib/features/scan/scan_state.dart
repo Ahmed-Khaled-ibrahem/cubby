@@ -17,6 +17,8 @@ class ScanState {
     this.step = 0,
     this.photo,
     this.looksLike,
+    this.isFaceSeen = false,
+    this.isAutomatic = false,
     this.isBusy = false,
     this.photoFailed = false,
     this.result,
@@ -31,6 +33,12 @@ class ScanState {
   /// The color the middle of [photo] seems to have, if it isn't the expected
   /// one.
   final CubeFace? looksLike;
+
+  /// Whether the live picture shows the side being scanned.
+  final bool isFaceSeen;
+
+  /// Whether [photo] was taken by the app and will be accepted by itself.
+  final bool isAutomatic;
   final bool isBusy;
   final bool photoFailed;
 

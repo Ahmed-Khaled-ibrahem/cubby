@@ -130,7 +130,7 @@
       }
     }
   },
-  "scanTip": "Fill the grid with the cube and avoid shiny reflections.",
+  "scanTip": "Fill the grid with the cube and hold still. The photo is taken for you.",
   "scanCheckPhoto": "Is each sticker inside its square?",
   "scanWrongSide": "The middle looks {color}. Is this the right side?",
   "@scanWrongSide": {
@@ -147,5 +147,6 @@
   "photoFailed": "The photo didn't work. Please try again.",
   "cameraDenied": "Cubby needs the camera to scan. Allow it in the phone's settings, or go back and color the cube by hand.",
   "cameraFailed": "The camera couldn't be opened. You can go back and color the cube by hand.",
-  "tryAgain": "Try again"
+  "tryAgain": "Try again",
+  "scanGotIt": "Got it!"
 }

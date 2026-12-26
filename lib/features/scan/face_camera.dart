@@ -6,17 +6,19 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-
-typedef Shoot = Future<Uint8List> Function();
+import 'camera_pixels.dart';
+import 'pixel_source.dart';
+import 'scan_cubit.dart';
 
 /// A square camera preview.
 ///
 /// Calls [onReady] with a function that takes a photo, or with null while the
-/// camera can't be used.
+/// camera can't be used, and [onFrame] with live frames.
 class FaceCamera extends StatefulWidget {
-  const FaceCamera({super.key, required this.onReady});
+  const FaceCamera({super.key, required this.onReady, required this.onFrame});
 
   final ValueChanged<Shoot?> onReady;
+  final void Function(PixelSource frame, Shoot shoot) onFrame;
 
   @override
   State<FaceCamera> createState() => _FaceCameraState();
@@ -24,7 +26,12 @@ class FaceCamera extends StatefulWidget {
 
 class _FaceCameraState extends State<FaceCamera> {
   late final AppLifecycleListener _lifecycle;
+
+  /// Checking every frame would only drain the battery.
+  static const _timeBetweenFrames = Duration(milliseconds: 100);
+
   CameraController? _camera;
+  final Stopwatch _sinceFrame = Stopwatch()..start();
   Object? _error;
   bool _isOpening = false;
 
@@ -51,7 +58,8 @@ class _FaceCameraState extends State<FaceCamera> {
   @override
   void dispose() {
     _lifecycle.dispose();
-    _camera?.dispose();
+    final camera = _camera;
+    if (camera != null) _release(camera);
     super.dispose();
   }
 
@@ -77,6 +85,7 @@ class _FaceCameraState extends State<FaceCamera> {
       if (!mounted || _wasHidden) return await camera.dispose();
       setState(() => _camera = camera);
       widget.onReady(_shoot);
+      await _watch(camera);
     } catch (error) {
       unawaited(camera?.dispose());
       if (mounted) setState(() => _error = error);
@@ -94,12 +103,35 @@ class _FaceCameraState extends State<FaceCamera> {
     }
   }
 
+  /// Passes on live frames. Without them, the shutter button still works.
+  Future<void> _watch(CameraController camera) async {
+    try {
+      await camera.startImageStream((frame) {
+        if (!mounted || camera != _camera) return;
+        if (_sinceFrame.elapsed < _timeBetweenFrames) return;
+        _sinceFrame.reset();
+        final pixels = cameraPixels(frame);
+        if (pixels != null) widget.onFrame(pixels, _shoot);
+      });
+    } on CameraException {
+      return;
+    }
+  }
+
   void _close() {
     final camera = _camera;
     if (camera == null) return;
     setState(() => _camera = null);
     widget.onReady(null);
-    camera.dispose();
+    _release(camera);
+  }
+
+  Future<void> _release(CameraController camera) async {
+    try {
+      if (camera.value.isStreamingImages) await camera.stopImageStream();
+    } finally {
+      await camera.dispose();
+    }
   }
 
   Future<Uint8List> _shoot() async {
