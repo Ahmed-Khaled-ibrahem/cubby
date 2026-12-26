@@ -5,6 +5,7 @@ import '../../core/step_text.dart';
 import '../../cube/beginner/beginner_solver.dart';
 import '../../cube/cube_cubit.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../celebration/celebration.dart';
 import '../settings/preferred_cube_view.dart';
 import 'lesson.dart';
 import 'lesson_texts.dart';
@@ -36,9 +37,12 @@ class PracticeView extends StatelessWidget {
         builder: (context, state) => Column(
           children: [
             Expanded(
-              child: PreferredCubeView(
-                canTurnLayers: !state.isDone,
-                hint: state.turn,
+              child: Celebration(
+                isReached: state.isDone,
+                child: PreferredCubeView(
+                  canTurnLayers: !state.isDone,
+                  hint: state.turn,
+                ),
               ),
             ),
             ConstrainedBox(

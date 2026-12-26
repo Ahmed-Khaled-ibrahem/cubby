@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../cube/cube.dart';
 import '../../cube/cube_cubit.dart';
+import '../celebration/solved_celebration.dart';
 import 'solution_cubit.dart';
 import 'solution_state.dart';
 import 'solve_cube_view.dart';
@@ -17,9 +18,11 @@ class SolutionCube extends StatelessWidget {
     final turns = context.read<SolutionCubit>().turns;
     final isTurning = context.select((CubeCubit cube) => cube.state.isBusy);
     final turn = state.position < turns.length ? turns[state.position] : null;
-    return SolveCubeView(
-      hint: isTurning ? null : _hint(turn, state),
-      turnCount: _turnCount(turn, state, isTurning: isTurning),
+    return SolvedCelebration(
+      child: SolveCubeView(
+        hint: isTurning ? null : _hint(turn, state),
+        turnCount: _turnCount(turn, state, isTurning: isTurning),
+      ),
     );
   }
 

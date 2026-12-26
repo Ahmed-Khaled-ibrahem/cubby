@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/cube_backdrop.dart';
 import '../../cube/cube_cubit.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../celebration/solved_celebration.dart';
 import '../settings/preferred_cube_view.dart';
 
 class FreePlayScreen extends StatelessWidget {
@@ -20,7 +21,7 @@ class FreePlayScreen extends StatelessWidget {
           body: const SafeArea(
             child: Column(
               children: [
-                Expanded(child: PreferredCubeView()),
+                Expanded(child: SolvedCelebration(child: PreferredCubeView())),
                 _Controls(),
               ],
             ),
