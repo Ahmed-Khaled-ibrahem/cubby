@@ -22,9 +22,9 @@
 - One `CubeCubit` type owns state and the move queue; the 3D view only draws it. Settings and progress persist with `hydrated_bloc`.
 
 ## Build order (you try each one on your phone)
-1. **3D prototype:** cube turns smoothly by finger. We decide `flutter_scene` or fallback here. **Built, waiting for your phone test.**
-2. **App shell:** languages, themes, navigation, settings; the template counter and its test are removed. **Built, waiting for your phone test.**
-3. **Solver:** paint the cube, reject impossible cubes with a clear reason, play the solution.
+1. **3D prototype:** cube turns smoothly by finger. `flutter_scene` works well on the phone, so we keep it. **Done.**
+2. **App shell:** languages, themes, navigation, settings; the template counter and its test are removed. **Done.**
+3. **Solver:** paint the cube, reject impossible cubes with a clear reason, play the solution. **Built, waiting for your phone test.**
 4. **Camera scan**, feeding the same correction screen.
 5. **Lessons**, then "teach me on my cube".
 6. **Polish:** haptics, sounds, solved celebration, app icon.
