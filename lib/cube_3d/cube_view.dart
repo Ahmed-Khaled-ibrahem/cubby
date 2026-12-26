@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_scene/scene.dart' hide Material;
 import 'package:material_ui/material_ui.dart';
 
+import '../core/feedback_style.dart';
 import '../cube/cube.dart';
 import '../cube/cube_cubit.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -22,7 +23,7 @@ class CubeView extends StatefulWidget {
     super.key,
     this.look = CubeLook.glossy,
     this.turnSpeed = 1,
-    this.haptics = true,
+    this.feedback = const FeedbackStyle(),
     this.idleSpin = false,
     this.canTurnLayers = true,
     this.seenFromBelow = false,
@@ -34,7 +35,7 @@ class CubeView extends StatefulWidget {
 
   /// How many times faster than normal queued turns play.
   final double turnSpeed;
-  final bool haptics;
+  final FeedbackStyle feedback;
 
   /// Whether the cube slowly spins while nobody touches it.
   final bool idleSpin;
@@ -123,7 +124,7 @@ class _CubeViewState extends State<CubeView> {
 
   void _configurePlayer() => _player
     ?..speed = widget.turnSpeed
-    ..haptics = widget.haptics;
+    ..feedback = widget.feedback;
 
   void _updateIdleSpin() => _orbit.idleSpin =
       widget.idleSpin && !MediaQuery.disableAnimationsOf(context);

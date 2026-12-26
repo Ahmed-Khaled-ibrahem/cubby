@@ -1,7 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
-
+import '../core/feedback_style.dart';
 import '../cube/cube_cubit.dart';
 
 /// Completes the turns queued in a [CubeCubit] one after another, for views
@@ -20,7 +19,7 @@ class TurnTicker {
 
   /// How many times faster than normal turns play.
   double speed = 1;
-  bool haptics = true;
+  FeedbackStyle feedback = const FeedbackStyle();
 
   void _schedule() {
     if (!_cubit.state.isBusy) {
@@ -30,7 +29,7 @@ class TurnTicker {
     }
     _timer ??= Timer(_turnTime * (1 / speed), () {
       _timer = null;
-      if (haptics) HapticFeedback.lightImpact();
+      feedback.turnEnded();
       _cubit.completeTurn();
     });
   }

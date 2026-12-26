@@ -236,6 +236,18 @@ abstract class AppLocalizations {
   /// **'A light tap when a layer clicks into place'**
   String get hapticsHint;
 
+  /// No description provided for @sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds'**
+  String get sounds;
+
+  /// No description provided for @soundsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A click for every turn, and a tune when you solve the cube'**
+  String get soundsHint;
+
   /// No description provided for @undo.
   ///
   /// In en, this message translates to:

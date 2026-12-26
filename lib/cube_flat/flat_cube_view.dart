@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/feedback_style.dart';
 import '../cube/cube.dart';
 import '../cube/cube_cubit.dart';
 import '../cube_3d/cube_look.dart';
@@ -17,14 +18,14 @@ class FlatCubeView extends StatefulWidget {
     super.key,
     required this.look,
     this.turnSpeed = 1,
-    this.haptics = true,
+    this.feedback = const FeedbackStyle(),
     this.hint,
     this.onStickerTap,
   });
 
   final CubeLook look;
   final double turnSpeed;
-  final bool haptics;
+  final FeedbackStyle feedback;
 
   /// A turn to point out. The view moves to the face that turns.
   final LayerTurn? hint;
@@ -71,7 +72,7 @@ class _FlatCubeViewState extends State<FlatCubeView> {
 
   void _configureTicker() => _ticker
     ..speed = widget.turnSpeed
-    ..haptics = widget.haptics;
+    ..feedback = widget.feedback;
 
   void _show(CubeFace face) => setState(() => _face = face);
 

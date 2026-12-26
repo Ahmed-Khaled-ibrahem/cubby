@@ -28,7 +28,7 @@ class PreferredCubeView extends StatelessWidget {
     return CubeView(
       look: settings.look,
       turnSpeed: settings.turnSpeed.factor,
-      haptics: settings.haptics,
+      feedback: settings.feedback,
       idleSpin: idleSpin,
       canTurnLayers: canTurnLayers,
       seenFromBelow: seenFromBelow,

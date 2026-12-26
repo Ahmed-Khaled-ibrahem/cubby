@@ -96,6 +96,12 @@ class _SettingsList extends StatelessWidget {
           value: settings.haptics,
           onChanged: cubit.setHaptics,
         ),
+        SwitchListTile(
+          title: Text(l10n.sounds),
+          subtitle: Text(l10n.soundsHint),
+          value: settings.sounds,
+          onChanged: cubit.setSounds,
+        ),
       ],
     );
   }

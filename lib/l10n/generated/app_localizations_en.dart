@@ -79,6 +79,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hapticsHint => 'A light tap when a layer clicks into place';
 
   @override
+  String get sounds => 'Sounds';
+
+  @override
+  String get soundsHint =>
+      'A click for every turn, and a tune when you solve the cube';
+
+  @override
   String get undo => 'Undo';
 
   @override

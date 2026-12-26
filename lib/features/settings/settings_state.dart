@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart' show ThemeMode;
 
+import '../../core/feedback_style.dart';
 import '../../cube_3d/cube_look.dart';
 
 enum AppLanguage { system, en, ar }
@@ -23,6 +24,7 @@ class SettingsState {
     this.look = CubeLook.glossy,
     this.turnSpeed = TurnSpeed.normal,
     this.haptics = true,
+    this.sounds = true,
     this.viewMode = CubeViewMode.threeD,
   });
 
@@ -37,6 +39,7 @@ class SettingsState {
       look: read('look', CubeLook.values, defaults.look),
       turnSpeed: read('turnSpeed', TurnSpeed.values, defaults.turnSpeed),
       haptics: json['haptics'] as bool? ?? defaults.haptics,
+      sounds: json['sounds'] as bool? ?? defaults.sounds,
       viewMode: read('viewMode', CubeViewMode.values, defaults.viewMode),
     );
   }
@@ -46,9 +49,12 @@ class SettingsState {
   final CubeLook look;
   final TurnSpeed turnSpeed;
   final bool haptics;
+  final bool sounds;
 
   /// How the cube is shown while solving.
   final CubeViewMode viewMode;
+
+  FeedbackStyle get feedback => FeedbackStyle(haptics: haptics, sounds: sounds);
 
   SettingsState copyWith({
     AppLanguage? language,
@@ -56,6 +62,7 @@ class SettingsState {
     CubeLook? look,
     TurnSpeed? turnSpeed,
     bool? haptics,
+    bool? sounds,
     CubeViewMode? viewMode,
   }) => SettingsState(
     language: language ?? this.language,
@@ -63,6 +70,7 @@ class SettingsState {
     look: look ?? this.look,
     turnSpeed: turnSpeed ?? this.turnSpeed,
     haptics: haptics ?? this.haptics,
+    sounds: sounds ?? this.sounds,
     viewMode: viewMode ?? this.viewMode,
   );
 
@@ -72,6 +80,7 @@ class SettingsState {
     'look': look.name,
     'turnSpeed': turnSpeed.name,
     'haptics': haptics,
+    'sounds': sounds,
     'viewMode': viewMode.name,
   };
 }

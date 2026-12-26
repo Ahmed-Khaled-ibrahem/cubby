@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:flutter/animation.dart';
-import 'package:flutter/services.dart';
 
+import '../core/feedback_style.dart';
 import '../cube/cube.dart';
 import '../cube/cube_cubit.dart';
 import 'cube_stage.dart';
@@ -21,7 +21,7 @@ class TurnPlayer {
 
   /// How many times faster than normal queued turns play.
   double speed = 1;
-  bool haptics = true;
+  FeedbackStyle feedback = const FeedbackStyle();
 
   LayerDrag? _drag;
   double _queuedTurnTime = 0;
@@ -51,7 +51,7 @@ class TurnPlayer {
       LayerTurn(drag.axis, drag.layer, drag.targetQuarters),
     );
     _stage.showCube(_cubit.state.cube);
-    _tap();
+    feedback.turnEnded();
   }
 
   /// Advances the current turn. Returns whether anything moved.
@@ -88,7 +88,7 @@ class TurnPlayer {
     _stage.turnLayer(turn.axis, turn.layer, 0);
     _cubit.completeTurn();
     _stage.showCube(_cubit.state.cube);
-    if (!isScramble) _tap();
+    if (!isScramble) feedback.turnEnded();
     return true;
   }
 
@@ -102,9 +102,5 @@ class TurnPlayer {
       }
     }
     _stage.showCube(state.cube);
-  }
-
-  void _tap() {
-    if (haptics) HapticFeedback.lightImpact();
   }
 }

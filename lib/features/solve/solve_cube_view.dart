@@ -38,7 +38,7 @@ class SolveCubeView extends StatelessWidget {
               ? FlatCubeView(
                   look: settings.look,
                   turnSpeed: settings.turnSpeed.factor,
-                  haptics: settings.haptics,
+                  feedback: settings.feedback,
                   hint: hint,
                   onStickerTap: onStickerTap,
                 )

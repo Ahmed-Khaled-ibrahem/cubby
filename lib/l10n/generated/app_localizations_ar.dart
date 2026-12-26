@@ -79,6 +79,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hapticsHint => 'اهتزاز خفيف عند استقرار كل طبقة';
 
   @override
+  String get sounds => 'الأصوات';
+
+  @override
+  String get soundsHint => 'نقرة مع كل حركة، ونغمة عند حل المكعب';
+
+  @override
   String get undo => 'تراجع';
 
   @override

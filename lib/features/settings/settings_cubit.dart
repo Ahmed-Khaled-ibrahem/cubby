@@ -18,6 +18,8 @@ class SettingsCubit extends HydratedCubit<SettingsState> {
 
   void setHaptics(bool value) => emit(state.copyWith(haptics: value));
 
+  void setSounds(bool value) => emit(state.copyWith(sounds: value));
+
   void setViewMode(CubeViewMode value) => emit(state.copyWith(viewMode: value));
 
   @override
