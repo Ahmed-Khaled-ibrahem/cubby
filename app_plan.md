@@ -8,7 +8,7 @@
 - **Solve:** scan or paint the cube → fix colors → play the solution (next, back, auto-play, speed).
 - **Learn:** beginner layer-by-layer in 7 stages: cross, first corners, middle edges, yellow cross, place edges, place corners, twist corners.
 - **Each lesson:** short text, 3D demo, then you do it on the 3D cube. Progress is saved.
-- **Free play:** scramble, turn, undo, reset. **Settings:** language, theme, turn speed, haptics.
+- **Free play:** scramble, turn, undo, reset. **Settings:** language, theme, cube look, turn speed, haptics.
 
 ## Main choices
 - **3D:** `flutter_scene` for real lighting, shadows and rounded glossy cubies. Drag a face to turn it, drag outside to orbit. Risk: it is pre-1.0 and needs Flutter GPU switched on, so we prove it on your phones first. Fallback: our own `CustomPainter` cube, simpler looking.
@@ -23,14 +23,15 @@
 
 ## Build order (you try each one on your phone)
 1. **3D prototype:** cube turns smoothly by finger. We decide `flutter_scene` or fallback here. **Built, waiting for your phone test.**
-2. **App shell:** languages, themes, navigation, settings; the template counter and its test are removed.
+2. **App shell:** languages, themes, navigation, settings; the template counter and its test are removed. **Built, waiting for your phone test.**
 3. **Solver:** paint the cube, reject impossible cubes with a clear reason, play the solution.
 4. **Camera scan**, feeding the same correction screen.
 5. **Lessons**, then "teach me on my cube".
 6. **Polish:** haptics, sounds, solved celebration, app icon.
 
-## Questions for you
-1. What is your oldest target phone? This decides how safe `flutter_scene` is.
-2. Cube look: glossy realistic (my pick), matte minimal, or playful cartoon?
-3. Is "teach me on my cube" in version 1 (my pick), or fixed lessons only?
-4. Arabic text: Modern Standard (my pick) or Egyptian? And do you want voice guidance later?
+## Decisions
+- **Phones:** about the past five years: Android 10 and later, iOS 15 and later.
+- **Cube look:** glossy, matte or cartoon, chosen in settings. Glossy is the default.
+- **"Teach me on my cube"** is in version 1.
+- **Arabic:** Modern Standard.
+- **Voice guidance:** optional, in both languages. A button on each step reads it aloud, using the phone's own offline voices. Built with the lessons.
