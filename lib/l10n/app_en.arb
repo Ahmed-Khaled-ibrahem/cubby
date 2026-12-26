@@ -2,7 +2,7 @@
   "@@locale": "en",
   "appTitle": "Cubby",
   "solve": "Solve",
-  "solveHint": "Color your cube and follow the steps",
+  "solveHint": "Scan or color your cube, then follow the steps",
   "learn": "Learn",
   "learnHint": "Solve it yourself, step by step",
   "freePlay": "Free play",
@@ -105,5 +105,47 @@
   "viewFlat": "Show one side at a time",
   "view3d": "Show in 3D",
   "previousSide": "Previous side",
-  "nextSide": "Next side"
+  "nextSide": "Next side",
+  "scanWithCamera": "Scan with the camera",
+  "scanTitle": "Scan your cube",
+  "scanStep": "Side {current} of {total}",
+  "@scanStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "scanSide": "Show the side with the {side} middle, {top} on top",
+  "@scanSide": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "top": {
+        "type": "String"
+      }
+    }
+  },
+  "scanTip": "Fill the grid with the cube and avoid shiny reflections.",
+  "scanCheckPhoto": "Is each sticker inside its square?",
+  "scanWrongSide": "The middle looks {color}. Is this the right side?",
+  "@scanWrongSide": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "scanCheckCube": "Compare this with your cube. To fix a sticker, pick a color and tap it.",
+  "scanShoot": "Take a photo",
+  "scanRetake": "Take again",
+  "scanAccept": "Looks good",
+  "photoFailed": "The photo didn't work. Please try again.",
+  "cameraDenied": "Cubby needs the camera to scan. Allow it in the phone's settings, or go back and color the cube by hand.",
+  "cameraFailed": "The camera couldn't be opened. You can go back and color the cube by hand.",
+  "tryAgain": "Try again"
 }

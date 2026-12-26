@@ -44,6 +44,7 @@ dependencies:
     sdk: flutter
   intl: any
   cuber: ^1.0.0
+  camera: ^0.12.2
 
 dev_dependencies:
   flutter_test:

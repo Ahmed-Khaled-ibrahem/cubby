@@ -16,7 +16,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get solve => 'حل المكعب';
 
   @override
-  String get solveHint => 'لوّن مكعبك واتبع الخطوات';
+  String get solveHint => 'صوّر مكعبك أو لوّنه ثم اتبع الخطوات';
 
   @override
   String get learn => 'تعلّم';
@@ -238,4 +238,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nextSide => 'الوجه التالي';
+
+  @override
+  String get scanWithCamera => 'صوّر المكعب بالكاميرا';
+
+  @override
+  String get scanTitle => 'صوّر مكعبك';
+
+  @override
+  String scanStep(int current, int total) {
+    return 'الوجه $current من $total';
+  }
+
+  @override
+  String scanSide(String side, String top) {
+    return 'وجّه الجانب ذا المنتصف ال$side نحو الكاميرا، وال$top في الأعلى';
+  }
+
+  @override
+  String get scanTip => 'املأ الشبكة بالمكعب وتجنّب انعكاس الضوء.';
+
+  @override
+  String get scanCheckPhoto => 'هل كل ملصق داخل مربعه؟';
+
+  @override
+  String scanWrongSide(String color) {
+    return 'يبدو لون المنتصف أقرب إلى ال$color. هل هذا هو الجانب الصحيح؟';
+  }
+
+  @override
+  String get scanCheckCube =>
+      'قارن هذا بمكعبك. لتصحيح ملصق، اختر لونًا ثم المسه.';
+
+  @override
+  String get scanShoot => 'التقط صورة';
+
+  @override
+  String get scanRetake => 'أعد التصوير';
+
+  @override
+  String get scanAccept => 'تبدو جيدة';
+
+  @override
+  String get photoFailed => 'لم تنجح الصورة. حاول مرة أخرى.';
+
+  @override
+  String get cameraDenied =>
+      'يحتاج Cubby إلى الكاميرا للتصوير. اسمح بها من إعدادات الهاتف، أو ارجع ولوّن المكعب بيدك.';
+
+  @override
+  String get cameraFailed =>
+      'تعذّر فتح الكاميرا. يمكنك الرجوع وتلوين المكعب بيدك.';
+
+  @override
+  String get tryAgain => 'حاول مرة أخرى';
 }

@@ -9,12 +9,16 @@ class PaintState {
   const PaintState({
     this.selected = CubeFace.u,
     this.isSolving = false,
+    this.isScanned = false,
     this.problem,
   });
 
   /// The color that the next tapped sticker gets.
   final CubeFace selected;
   final bool isSolving;
+
+  /// Whether the camera has just read this cube.
+  final bool isScanned;
   final CubeProblem? problem;
 }
 
@@ -64,10 +68,12 @@ class PaintCubit extends Cubit<PaintState> {
     return turns;
   }
 
-  void _load(Cube cube) {
+  void loadScan(Cube cube) => _load(cube, isScanned: true);
+
+  void _load(Cube cube, {bool isScanned = false}) {
     if (state.isSolving) return;
     _cube.load(cube);
-    emit(const PaintState());
+    emit(PaintState(isScanned: isScanned));
   }
 
   /// Moves on to an unfinished color once all nine stickers have the selected

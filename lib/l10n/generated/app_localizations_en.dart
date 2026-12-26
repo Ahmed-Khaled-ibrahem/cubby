@@ -16,7 +16,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get solve => 'Solve';
 
   @override
-  String get solveHint => 'Color your cube and follow the steps';
+  String get solveHint => 'Scan or color your cube, then follow the steps';
 
   @override
   String get learn => 'Learn';
@@ -234,4 +234,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextSide => 'Next side';
+
+  @override
+  String get scanWithCamera => 'Scan with the camera';
+
+  @override
+  String get scanTitle => 'Scan your cube';
+
+  @override
+  String scanStep(int current, int total) {
+    return 'Side $current of $total';
+  }
+
+  @override
+  String scanSide(String side, String top) {
+    return 'Show the side with the $side middle, $top on top';
+  }
+
+  @override
+  String get scanTip =>
+      'Fill the grid with the cube and avoid shiny reflections.';
+
+  @override
+  String get scanCheckPhoto => 'Is each sticker inside its square?';
+
+  @override
+  String scanWrongSide(String color) {
+    return 'The middle looks $color. Is this the right side?';
+  }
+
+  @override
+  String get scanCheckCube =>
+      'Compare this with your cube. To fix a sticker, pick a color and tap it.';
+
+  @override
+  String get scanShoot => 'Take a photo';
+
+  @override
+  String get scanRetake => 'Take again';
+
+  @override
+  String get scanAccept => 'Looks good';
+
+  @override
+  String get photoFailed => 'The photo didn\'t work. Please try again.';
+
+  @override
+  String get cameraDenied =>
+      'Cubby needs the camera to scan. Allow it in the phone\'s settings, or go back and color the cube by hand.';
+
+  @override
+  String get cameraFailed =>
+      'The camera couldn\'t be opened. You can go back and color the cube by hand.';
+
+  @override
+  String get tryAgain => 'Try again';
 }

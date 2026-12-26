@@ -113,7 +113,7 @@ abstract class AppLocalizations {
   /// No description provided for @solveHint.
   ///
   /// In en, this message translates to:
-  /// **'Color your cube and follow the steps'**
+  /// **'Scan or color your cube, then follow the steps'**
   String get solveHint;
 
   /// No description provided for @learn.
@@ -505,6 +505,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next side'**
   String get nextSide;
+
+  /// No description provided for @scanWithCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan with the camera'**
+  String get scanWithCamera;
+
+  /// No description provided for @scanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan your cube'**
+  String get scanTitle;
+
+  /// No description provided for @scanStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Side {current} of {total}'**
+  String scanStep(int current, int total);
+
+  /// No description provided for @scanSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the side with the {side} middle, {top} on top'**
+  String scanSide(String side, String top);
+
+  /// No description provided for @scanTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill the grid with the cube and avoid shiny reflections.'**
+  String get scanTip;
+
+  /// No description provided for @scanCheckPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Is each sticker inside its square?'**
+  String get scanCheckPhoto;
+
+  /// No description provided for @scanWrongSide.
+  ///
+  /// In en, this message translates to:
+  /// **'The middle looks {color}. Is this the right side?'**
+  String scanWrongSide(String color);
+
+  /// No description provided for @scanCheckCube.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare this with your cube. To fix a sticker, pick a color and tap it.'**
+  String get scanCheckCube;
+
+  /// No description provided for @scanShoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get scanShoot;
+
+  /// No description provided for @scanRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take again'**
+  String get scanRetake;
+
+  /// No description provided for @scanAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks good'**
+  String get scanAccept;
+
+  /// No description provided for @photoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo didn\'t work. Please try again.'**
+  String get photoFailed;
+
+  /// No description provided for @cameraDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Cubby needs the camera to scan. Allow it in the phone\'s settings, or go back and color the cube by hand.'**
+  String get cameraDenied;
+
+  /// No description provided for @cameraFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera couldn\'t be opened. You can go back and color the cube by hand.'**
+  String get cameraFailed;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
 }
 
 class _AppLocalizationsDelegate

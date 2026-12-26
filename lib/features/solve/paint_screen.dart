@@ -4,12 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/cube_backdrop.dart';
 import '../../cube/cube.dart';
 import '../../cube/cube_cubit.dart';
-import '../../l10n/cube_texts.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../settings/settings_cubit.dart';
-import 'color_palette.dart';
 import 'paint_cubit.dart';
-import 'solution_screen.dart';
+import 'paint_panel.dart';
 import 'solve_cube_view.dart';
 
 /// Where the user copies the colors of a real cube.
@@ -57,71 +54,10 @@ class _PaintView extends StatelessWidget {
           child: Column(
             children: [
               Expanded(child: SolveCubeView(onStickerTap: cubit.paint)),
-              const _PaintPanel(),
+              const PaintPanel(),
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _PaintPanel extends StatelessWidget {
-  const _PaintPanel();
-
-  Future<void> _solve(BuildContext context) async {
-    final navigator = Navigator.of(context);
-    final cube = context.read<CubeCubit>().state.cube;
-    final turns = await context.read<PaintCubit>().solve();
-    if (turns == null || !navigator.mounted) return;
-    await navigator.push(
-      MaterialPageRoute<void>(
-        builder: (_) => SolutionScreen(cube: cube, turns: turns),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final cube = context.watch<CubeCubit>().state.cube;
-    final PaintState(:selected, :isSolving, :problem) = context
-        .watch<PaintCubit>()
-        .state;
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 16,
-        children: [
-          Text(
-            problem == null ? l10n.paintHowTo : l10n.problem(problem),
-            textAlign: TextAlign.center,
-            style: TextStyle(color: problem == null ? null : colors.error),
-          ),
-          ColorPalette(
-            colors: context.watch<SettingsCubit>().state.look.colors,
-            cube: cube,
-            selected: selected,
-            onSelected: context.read<PaintCubit>().select,
-          ),
-          FilledButton(
-            onPressed: cube.isComplete && !isSolving
-                ? () => _solve(context)
-                : null,
-            child: isSolving
-                ? const SizedBox.square(
-                    dimension: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(
-                    cube.isComplete
-                        ? l10n.showSolution
-                        : l10n.stickersLeft(cube.count(null)),
-                  ),
-          ),
-        ],
       ),
     );
   }
