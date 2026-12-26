@@ -113,7 +113,7 @@ abstract class AppLocalizations {
   /// No description provided for @solveHint.
   ///
   /// In en, this message translates to:
-  /// **'Scan your cube and follow the steps'**
+  /// **'Color your cube and follow the steps'**
   String get solveHint;
 
   /// No description provided for @learn.
@@ -265,6 +265,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This phone can\'t show the 3D cube.'**
   String get cubeUnavailable;
+
+  /// No description provided for @paintTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Color your cube'**
+  String get paintTitle;
+
+  /// No description provided for @paintHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold your cube with white on top and green in front. Pick a color, then tap the stickers.'**
+  String get paintHowTo;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @tryExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Try an example'**
+  String get tryExample;
+
+  /// No description provided for @showSolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the solution'**
+  String get showSolution;
+
+  /// No description provided for @colorWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get colorWhite;
+
+  /// No description provided for @colorRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get colorRed;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get colorGreen;
+
+  /// No description provided for @colorYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get colorYellow;
+
+  /// No description provided for @colorOrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get colorOrange;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get colorBlue;
+
+  /// No description provided for @problemColorCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Each color must appear exactly 9 times. Check the numbers on the colors.'**
+  String get problemColorCount;
+
+  /// No description provided for @problemImpossiblePiece.
+  ///
+  /// In en, this message translates to:
+  /// **'Some pieces have colors that can\'t exist on a real cube, or appear twice. Check your stickers.'**
+  String get problemImpossiblePiece;
+
+  /// No description provided for @problemFlippedEdge.
+  ///
+  /// In en, this message translates to:
+  /// **'One edge piece looks flipped. Check the stickers on the edges. If they are right, the cube was put together wrongly.'**
+  String get problemFlippedEdge;
+
+  /// No description provided for @problemTwistedCorner.
+  ///
+  /// In en, this message translates to:
+  /// **'One corner looks twisted. Check the stickers on the corners. If they are right, twist that corner back by hand.'**
+  String get problemTwistedCorner;
+
+  /// No description provided for @problemSwappedPieces.
+  ///
+  /// In en, this message translates to:
+  /// **'Two pieces look swapped. Check your stickers. If they are right, the cube was put together wrongly.'**
+  String get problemSwappedPieces;
+
+  /// No description provided for @problemAlreadySolved.
+  ///
+  /// In en, this message translates to:
+  /// **'This cube is already solved!'**
+  String get problemAlreadySolved;
+
+  /// No description provided for @problemNoSolution.
+  ///
+  /// In en, this message translates to:
+  /// **'No solution was found. Please try again.'**
+  String get problemNoSolution;
+
+  /// No description provided for @solutionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Solution'**
+  String get solutionTitle;
+
+  /// No description provided for @solved.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved! Well done.'**
+  String get solved;
+
+  /// No description provided for @sideU.
+  ///
+  /// In en, this message translates to:
+  /// **'Top side'**
+  String get sideU;
+
+  /// No description provided for @sideR.
+  ///
+  /// In en, this message translates to:
+  /// **'Right side'**
+  String get sideR;
+
+  /// No description provided for @sideF.
+  ///
+  /// In en, this message translates to:
+  /// **'Front side'**
+  String get sideF;
+
+  /// No description provided for @sideD.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom side'**
+  String get sideD;
+
+  /// No description provided for @sideL.
+  ///
+  /// In en, this message translates to:
+  /// **'Left side'**
+  String get sideL;
+
+  /// No description provided for @sideB.
+  ///
+  /// In en, this message translates to:
+  /// **'Back side'**
+  String get sideB;
+
+  /// No description provided for @previousStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous step'**
+  String get previousStep;
+
+  /// No description provided for @nextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get nextStep;
+
+  /// No description provided for @play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get play;
+
+  /// No description provided for @pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
+  /// No description provided for @startOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get startOver;
+
+  /// No description provided for @stickersLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sticker left} other{{count} stickers left}}'**
+  String stickersLeft(int count);
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String stepOf(int current, int total);
+
+  /// No description provided for @turnClockwise.
+  ///
+  /// In en, this message translates to:
+  /// **'{side}: quarter turn clockwise'**
+  String turnClockwise(String side);
+
+  /// No description provided for @turnCounterclockwise.
+  ///
+  /// In en, this message translates to:
+  /// **'{side}: quarter turn counterclockwise'**
+  String turnCounterclockwise(String side);
+
+  /// No description provided for @turnHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'{side}: half turn'**
+  String turnHalf(String side);
 }
 
 class _AppLocalizationsDelegate

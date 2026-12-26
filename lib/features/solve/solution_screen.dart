@@ -1,0 +1,105 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/cube_backdrop.dart';
+import '../../cube/cube.dart';
+import '../../cube/cube_cubit.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../settings/preferred_cube_view.dart';
+import 'solution_controls.dart';
+import 'solution_cubit.dart';
+import 'solve_texts.dart';
+import 'turn_strip.dart';
+
+/// Plays a solution step by step, so it can be copied onto a real cube.
+class SolutionScreen extends StatelessWidget {
+  const SolutionScreen({super.key, required this.cube, required this.turns});
+
+  final Cube cube;
+  final List<LayerTurn> turns;
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => CubeCubit(cube)),
+        BlocProvider(create: (context) => SolutionCubit(context.read(), turns)),
+      ],
+      child: CubeBackdrop(
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: AppBar(
+            title: Text(AppLocalizations.of(context).solutionTitle),
+          ),
+          body: SafeArea(child: _SolutionView(turns)),
+        ),
+      ),
+    );
+  }
+}
+
+class _SolutionView extends StatelessWidget {
+  const _SolutionView(this.turns);
+
+  final List<LayerTurn> turns;
+
+  @override
+  Widget build(BuildContext context) {
+    final position = context.watch<SolutionCubit>().state.position;
+    final isTurning = context.select((CubeCubit cube) => cube.state.isBusy);
+    final current = position < turns.length ? turns[position] : null;
+    return Column(
+      children: [
+        Expanded(
+          child: PreferredCubeView(
+            canTurnLayers: false,
+            hint: isTurning ? null : current,
+          ),
+        ),
+        _StepText(turn: current, position: position, total: turns.length),
+        const SizedBox(height: 12),
+        TurnStrip(turns: turns, position: position),
+        const Padding(padding: EdgeInsets.all(16), child: SolutionControls()),
+      ],
+    );
+  }
+}
+
+class _StepText extends StatelessWidget {
+  const _StepText({
+    required this.turn,
+    required this.position,
+    required this.total,
+  });
+
+  /// The turn to make now, or null once the cube is solved.
+  final LayerTurn? turn;
+  final int position;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final styles = Theme.of(context).textTheme;
+    final turn = this.turn;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        spacing: 4,
+        children: [
+          Text(
+            l10n.stepOf(turn == null ? total : position + 1, total),
+            style: styles.labelLarge,
+          ),
+          Text(
+            turn == null
+                ? l10n.solved
+                : l10n.turn(turn.face!, turn.clockwiseQuarters),
+            textAlign: TextAlign.center,
+            style: styles.titleMedium,
+          ),
+        ],
+      ),
+    );
+  }
+}

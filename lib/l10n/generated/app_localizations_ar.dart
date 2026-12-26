@@ -16,7 +16,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get solve => 'حل المكعب';
 
   @override
-  String get solveHint => 'صوّر مكعبك واتبع الخطوات';
+  String get solveHint => 'لوّن مكعبك واتبع الخطوات';
 
   @override
   String get learn => 'تعلّم';
@@ -93,4 +93,137 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get cubeUnavailable =>
       'يتعذّر عرض المكعب ثلاثي الأبعاد على هذا الهاتف.';
+
+  @override
+  String get paintTitle => 'لوّن مكعبك';
+
+  @override
+  String get paintHowTo =>
+      'أمسك مكعبك بحيث يكون الأبيض في الأعلى والأخضر في الأمام. اختر لونًا ثم المس الملصقات.';
+
+  @override
+  String get clear => 'مسح';
+
+  @override
+  String get tryExample => 'جرّب مثالًا';
+
+  @override
+  String get showSolution => 'اعرض الحل';
+
+  @override
+  String get colorWhite => 'أبيض';
+
+  @override
+  String get colorRed => 'أحمر';
+
+  @override
+  String get colorGreen => 'أخضر';
+
+  @override
+  String get colorYellow => 'أصفر';
+
+  @override
+  String get colorOrange => 'برتقالي';
+
+  @override
+  String get colorBlue => 'أزرق';
+
+  @override
+  String get problemColorCount =>
+      'يجب أن يظهر كل لون 9 مرات بالضبط. راجع الأرقام على الألوان.';
+
+  @override
+  String get problemImpossiblePiece =>
+      'بعض القطع تحمل ألوانًا لا توجد معًا في مكعب حقيقي أو مكررة. راجع الملصقات.';
+
+  @override
+  String get problemFlippedEdge =>
+      'تبدو إحدى قطع الحواف مقلوبة. راجع ملصقات الحواف، فإن كانت صحيحة فالمكعب مُركّب بشكل خاطئ.';
+
+  @override
+  String get problemTwistedCorner =>
+      'تبدو إحدى الزوايا ملتوية. راجع ملصقات الزوايا، فإن كانت صحيحة فأعد لفّ تلك الزاوية بيدك.';
+
+  @override
+  String get problemSwappedPieces =>
+      'تبدو قطعتان متبادلتين. راجع الملصقات، فإن كانت صحيحة فالمكعب مُركّب بشكل خاطئ.';
+
+  @override
+  String get problemAlreadySolved => 'هذا المكعب محلول بالفعل!';
+
+  @override
+  String get problemNoSolution => 'لم يُعثر على حل. حاول مرة أخرى.';
+
+  @override
+  String get solutionTitle => 'الحل';
+
+  @override
+  String get solved => 'تم الحل! أحسنت.';
+
+  @override
+  String get sideU => 'الوجه العلوي';
+
+  @override
+  String get sideR => 'الوجه الأيمن';
+
+  @override
+  String get sideF => 'الوجه الأمامي';
+
+  @override
+  String get sideD => 'الوجه السفلي';
+
+  @override
+  String get sideL => 'الوجه الأيسر';
+
+  @override
+  String get sideB => 'الوجه الخلفي';
+
+  @override
+  String get previousStep => 'الخطوة السابقة';
+
+  @override
+  String get nextStep => 'الخطوة التالية';
+
+  @override
+  String get play => 'تشغيل';
+
+  @override
+  String get pause => 'إيقاف مؤقت';
+
+  @override
+  String get startOver => 'ابدأ من جديد';
+
+  @override
+  String stickersLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقي $count ملصق',
+      many: 'بقي $count ملصقًا',
+      few: 'بقيت $count ملصقات',
+      two: 'بقي ملصقان',
+      one: 'بقي ملصق واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stepOf(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String turnClockwise(String side) {
+    return '$side: ربع لفة مع عقارب الساعة';
+  }
+
+  @override
+  String turnCounterclockwise(String side) {
+    return '$side: ربع لفة عكس عقارب الساعة';
+  }
+
+  @override
+  String turnHalf(String side) {
+    return '$side: نصف لفة';
+  }
 }

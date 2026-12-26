@@ -16,7 +16,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get solve => 'Solve';
 
   @override
-  String get solveHint => 'Scan your cube and follow the steps';
+  String get solveHint => 'Color your cube and follow the steps';
 
   @override
   String get learn => 'Learn';
@@ -92,4 +92,134 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cubeUnavailable => 'This phone can\'t show the 3D cube.';
+
+  @override
+  String get paintTitle => 'Color your cube';
+
+  @override
+  String get paintHowTo =>
+      'Hold your cube with white on top and green in front. Pick a color, then tap the stickers.';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get tryExample => 'Try an example';
+
+  @override
+  String get showSolution => 'Show the solution';
+
+  @override
+  String get colorWhite => 'White';
+
+  @override
+  String get colorRed => 'Red';
+
+  @override
+  String get colorGreen => 'Green';
+
+  @override
+  String get colorYellow => 'Yellow';
+
+  @override
+  String get colorOrange => 'Orange';
+
+  @override
+  String get colorBlue => 'Blue';
+
+  @override
+  String get problemColorCount =>
+      'Each color must appear exactly 9 times. Check the numbers on the colors.';
+
+  @override
+  String get problemImpossiblePiece =>
+      'Some pieces have colors that can\'t exist on a real cube, or appear twice. Check your stickers.';
+
+  @override
+  String get problemFlippedEdge =>
+      'One edge piece looks flipped. Check the stickers on the edges. If they are right, the cube was put together wrongly.';
+
+  @override
+  String get problemTwistedCorner =>
+      'One corner looks twisted. Check the stickers on the corners. If they are right, twist that corner back by hand.';
+
+  @override
+  String get problemSwappedPieces =>
+      'Two pieces look swapped. Check your stickers. If they are right, the cube was put together wrongly.';
+
+  @override
+  String get problemAlreadySolved => 'This cube is already solved!';
+
+  @override
+  String get problemNoSolution => 'No solution was found. Please try again.';
+
+  @override
+  String get solutionTitle => 'Solution';
+
+  @override
+  String get solved => 'Solved! Well done.';
+
+  @override
+  String get sideU => 'Top side';
+
+  @override
+  String get sideR => 'Right side';
+
+  @override
+  String get sideF => 'Front side';
+
+  @override
+  String get sideD => 'Bottom side';
+
+  @override
+  String get sideL => 'Left side';
+
+  @override
+  String get sideB => 'Back side';
+
+  @override
+  String get previousStep => 'Previous step';
+
+  @override
+  String get nextStep => 'Next step';
+
+  @override
+  String get play => 'Play';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get startOver => 'Start over';
+
+  @override
+  String stickersLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stickers left',
+      one: '1 sticker left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String turnClockwise(String side) {
+    return '$side: quarter turn clockwise';
+  }
+
+  @override
+  String turnCounterclockwise(String side) {
+    return '$side: quarter turn counterclockwise';
+  }
+
+  @override
+  String turnHalf(String side) {
+    return '$side: half turn';
+  }
 }

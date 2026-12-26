@@ -7,6 +7,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../free_play/free_play_screen.dart';
 import '../settings/preferred_cube_view.dart';
 import '../settings/settings_screen.dart';
+import '../solve/paint_screen.dart';
 import 'home_action.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -50,6 +51,7 @@ class HomeScreen extends StatelessWidget {
                       icon: Icons.auto_fix_high,
                       title: l10n.solve,
                       hint: l10n.solveHint,
+                      onTap: () => open(const PaintScreen()),
                     ),
                     HomeAction(
                       icon: Icons.school_outlined,

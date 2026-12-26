@@ -2,7 +2,7 @@
   "@@locale": "en",
   "appTitle": "Cubby",
   "solve": "Solve",
-  "solveHint": "Scan your cube and follow the steps",
+  "solveHint": "Color your cube and follow the steps",
   "learn": "Learn",
   "learnHint": "Solve it yourself, step by step",
   "freePlay": "Free play",
@@ -27,5 +27,79 @@
   "undo": "Undo",
   "scramble": "Scramble",
   "reset": "Reset",
-  "cubeUnavailable": "This phone can't show the 3D cube."
+  "cubeUnavailable": "This phone can't show the 3D cube.",
+  "paintTitle": "Color your cube",
+  "paintHowTo": "Hold your cube with white on top and green in front. Pick a color, then tap the stickers.",
+  "clear": "Clear",
+  "tryExample": "Try an example",
+  "showSolution": "Show the solution",
+  "colorWhite": "White",
+  "colorRed": "Red",
+  "colorGreen": "Green",
+  "colorYellow": "Yellow",
+  "colorOrange": "Orange",
+  "colorBlue": "Blue",
+  "problemColorCount": "Each color must appear exactly 9 times. Check the numbers on the colors.",
+  "problemImpossiblePiece": "Some pieces have colors that can't exist on a real cube, or appear twice. Check your stickers.",
+  "problemFlippedEdge": "One edge piece looks flipped. Check the stickers on the edges. If they are right, the cube was put together wrongly.",
+  "problemTwistedCorner": "One corner looks twisted. Check the stickers on the corners. If they are right, twist that corner back by hand.",
+  "problemSwappedPieces": "Two pieces look swapped. Check your stickers. If they are right, the cube was put together wrongly.",
+  "problemAlreadySolved": "This cube is already solved!",
+  "problemNoSolution": "No solution was found. Please try again.",
+  "solutionTitle": "Solution",
+  "solved": "Solved! Well done.",
+  "sideU": "Top side",
+  "sideR": "Right side",
+  "sideF": "Front side",
+  "sideD": "Bottom side",
+  "sideL": "Left side",
+  "sideB": "Back side",
+  "previousStep": "Previous step",
+  "nextStep": "Next step",
+  "play": "Play",
+  "pause": "Pause",
+  "startOver": "Start over",
+  "stickersLeft": "{count, plural, =1{1 sticker left} other{{count} stickers left}}",
+  "@stickersLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stepOf": "Step {current} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "turnClockwise": "{side}: quarter turn clockwise",
+  "@turnClockwise": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "turnCounterclockwise": "{side}: quarter turn counterclockwise",
+  "@turnCounterclockwise": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "turnHalf": "{side}: half turn",
+  "@turnHalf": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  }
 }
