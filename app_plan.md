@@ -3,6 +3,7 @@
 **Goal:** scan or enter a real 3x3, get a solution played on a beautiful 3D cube, and learn to solve it yourself.
 **Fixed:** Android + iOS, fully offline, Arabic + English, light + dark, Cubit, 3x3 only, no tests.
 
+
 ## Screens
 - **Home:** live 3D cube, with Solve, Learn, Free play and Settings.
 - **Solve:** scan or paint the cube → fix colors → play the solution (next, back, auto-play, speed).
@@ -26,7 +27,7 @@
 2. **App shell:** languages, themes, navigation, settings; the template counter and its test are removed. **Done.**
 3. **Solver:** paint the cube, reject impossible cubes with a clear reason, play the solution. **Built, waiting for your phone test.**
 4. **Camera scan**, feeding the same correction screen. **Built, waiting for your phone test.**
-5. **Lessons**, then "teach me on my cube".
+5. **Lessons**, "teach me on my cube", and the voice button. **Built, waiting for your phone test.**
 6. **Polish:** haptics, sounds, solved celebration, app icon (done).
 
 ## Decisions
