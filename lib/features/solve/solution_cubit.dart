@@ -11,7 +11,7 @@ import 'solution_state.dart';
 /// A half turn is played as two quarter turns with a pause between them, so
 /// both can be seen.
 class SolutionCubit extends Cubit<SolutionState> {
-  SolutionCubit(this._cube, this.turns)
+  SolutionCubit(this._cube, this.turns, {this.stops = const {}})
     : _start = _cube.state.cube,
       super(const SolutionState()) {
     for (final turn in turns) {
@@ -32,6 +32,9 @@ class SolutionCubit extends Cubit<SolutionState> {
   final CubeCubit _cube;
   final Cube _start;
   final List<LayerTurn> turns;
+
+  /// Positions where playing stops.
+  final Set<int> stops;
   late final StreamSubscription<CubeState> _subscription;
   Timer? _timer;
 
@@ -94,8 +97,8 @@ class SolutionCubit extends Cubit<SolutionState> {
 
   void _turnQuarter() {
     if (_made > _target!) return _cube.undo();
-    final LayerTurn(:axis, :layer, :quarters) = turns[state.position];
-    _cube.play(LayerTurn(axis, layer, quarters.sign));
+    final turn = turns[state.position];
+    _cube.play(turn.withQuarters(turn.quarters.sign));
   }
 
   void _onCubeChanged(CubeState cube) {
@@ -123,7 +126,10 @@ class SolutionCubit extends Cubit<SolutionState> {
     _timer?.cancel();
     _target = null;
     final rest = _stateAtRest();
-    final keepPlaying = state.isPlaying && rest.position < turns.length;
+    final keepPlaying =
+        state.isPlaying &&
+        rest.position < turns.length &&
+        !stops.contains(rest.position);
     emit(rest.copyWith(isPlaying: keepPlaying));
     if (!keepPlaying) return;
     _schedule(_stepPause, () {

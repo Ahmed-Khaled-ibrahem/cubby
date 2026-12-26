@@ -32,10 +32,20 @@ extension CubeTexts on AppLocalizations {
     CubeFace.b => sideB,
   };
 
-  /// Describes a turn of [face] in plain words.
-  String turn(CubeFace face, int clockwiseQuarters) {
+  /// Describes a turn in plain words.
+  String turn(LayerTurn turn) {
+    final quarters = turn.clockwiseQuarters;
+    final face = turn.face;
+    if (face == null) {
+      if (turn.axis != 1) return turnCubeOver;
+      return switch (quarters) {
+        1 => turnCubeLeft,
+        2 => turnCubeAround,
+        _ => turnCubeRight,
+      };
+    }
     final side = sideName(face);
-    return switch (clockwiseQuarters) {
+    return switch (quarters) {
       1 => turnClockwise(side),
       2 => turnHalf(side),
       _ => turnCounterclockwise(side),
@@ -43,12 +53,13 @@ extension CubeTexts on AppLocalizations {
   }
 }
 
-/// The usual notation for a face turn, such as `R`, `R'` or `R2`.
-String turnNotation(CubeFace face, int clockwiseQuarters) {
-  final suffix = switch (clockwiseQuarters) {
+/// The usual notation for a turn, such as `R`, `R'` or `R2`.
+String turnNotation(LayerTurn turn) {
+  final letter = turn.face?.name.toUpperCase() ?? 'xyz'[turn.axis];
+  final suffix = switch (turn.clockwiseQuarters) {
     1 => '',
     2 => '2',
     _ => "'",
   };
-  return '${face.name.toUpperCase()}$suffix';
+  return '$letter$suffix';
 }

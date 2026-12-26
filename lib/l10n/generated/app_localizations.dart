@@ -140,12 +140,6 @@ abstract class AppLocalizations {
   /// **'Turn, scramble and explore'**
   String get freePlayHint;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Soon'**
-  String get comingSoon;
-
   /// No description provided for @settings.
   ///
   /// In en, this message translates to:
@@ -595,6 +589,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Got it!'**
   String get scanGotIt;
+
+  /// No description provided for @readAloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Read aloud'**
+  String get readAloud;
+
+  /// No description provided for @noVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no offline voice for English. You can add one in the phone\'s text-to-speech settings.'**
+  String get noVoice;
+
+  /// No description provided for @turnCubeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the whole cube a quarter to the left'**
+  String get turnCubeLeft;
+
+  /// No description provided for @turnCubeRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the whole cube a quarter to the right'**
+  String get turnCubeRight;
+
+  /// No description provided for @turnCubeAround.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the whole cube to see its back'**
+  String get turnCubeAround;
+
+  /// No description provided for @turnCubeOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip the whole cube over as the arrow shows'**
+  String get turnCubeOver;
+
+  /// No description provided for @teachTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn on my cube'**
+  String get teachTitle;
+
+  /// No description provided for @teachHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan or color your cube, and every step is explained'**
+  String get teachHint;
+
+  /// No description provided for @teachStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain step by step'**
+  String get teachStart;
+
+  /// No description provided for @guideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done! Well done.'**
+  String get guideDone;
+
+  /// No description provided for @lessonsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} lessons done'**
+  String lessonsDone(int done, int total);
+
+  /// No description provided for @partExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get partExplain;
+
+  /// No description provided for @partWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get partWatch;
+
+  /// No description provided for @partPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice'**
+  String get partPractice;
+
+  /// No description provided for @watchIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch how'**
+  String get watchIt;
+
+  /// No description provided for @tryIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it'**
+  String get tryIt;
+
+  /// No description provided for @anotherExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Other example'**
+  String get anotherExample;
+
+  /// No description provided for @anotherCube.
+  ///
+  /// In en, this message translates to:
+  /// **'Another cube'**
+  String get anotherCube;
+
+  /// No description provided for @nextLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Next lesson'**
+  String get nextLesson;
+
+  /// No description provided for @yourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn'**
+  String get yourTurn;
+
+  /// No description provided for @hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint'**
+  String get hint;
+
+  /// No description provided for @showHints.
+  ///
+  /// In en, this message translates to:
+  /// **'Show hints'**
+  String get showHints;
+
+  /// No description provided for @hideHints.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide hints'**
+  String get hideHints;
+
+  /// No description provided for @practiceDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You did it!'**
+  String get practiceDone;
+
+  /// No description provided for @dragToLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the cube to see it from all sides. Gray stickers don\'t matter yet.'**
+  String get dragToLook;
+
+  /// No description provided for @lessonBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'Know your cube'**
+  String get lessonBasics;
+
+  /// No description provided for @goalBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'The pieces and the letters for turns.'**
+  String get goalBasics;
+
+  /// No description provided for @methodBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'The middles never move, so the middle shows which color a side will have. Edges have two colors and corners have three.\n\nEach letter turns one side: R is right, L is left, U is top, D is bottom, F is front and B is back. A letter alone means clockwise, as if you look straight at that side. A mark like \' means the other way, and 2 means twice. The small letters x, y and z turn the whole cube.'**
+  String get methodBasics;
+
+  /// No description provided for @lessonWhiteCross.
+  ///
+  /// In en, this message translates to:
+  /// **'White cross'**
+  String get lessonWhiteCross;
+
+  /// No description provided for @goalWhiteCross.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a white cross at the bottom. Each edge also matches the middle on its side.'**
+  String get goalWhiteCross;
+
+  /// No description provided for @methodWhiteCross.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the cube with yellow on top. First bring the four white edges up around the yellow middle. Then turn the top until an edge is above the side with its other color, and turn that side twice to drop it down.'**
+  String get methodWhiteCross;
+
+  /// No description provided for @lessonWhiteCorners.
+  ///
+  /// In en, this message translates to:
+  /// **'White corners'**
+  String get lessonWhiteCorners;
+
+  /// No description provided for @goalWhiteCorners.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the whole white layer at the bottom.'**
+  String get goalWhiteCorners;
+
+  /// No description provided for @methodWhiteCorners.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a white corner in the top layer and bring it above its place, between the two sides with its other colors. White can face right, face you or face up, and each case has its own short turns.'**
+  String get methodWhiteCorners;
+
+  /// No description provided for @lessonMiddleEdges.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle layer'**
+  String get lessonMiddleEdges;
+
+  /// No description provided for @goalMiddleEdges.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the four edges of the middle layer.'**
+  String get goalMiddleEdges;
+
+  /// No description provided for @methodMiddleEdges.
+  ///
+  /// In en, this message translates to:
+  /// **'Look for an edge on top without yellow. Turn the top until its front color matches the middle below it. Its top color tells you whether it goes to the right or to the left.'**
+  String get methodMiddleEdges;
+
+  /// No description provided for @lessonYellowCross.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow cross'**
+  String get lessonYellowCross;
+
+  /// No description provided for @goalYellowCross.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a yellow cross on top. The sides don\'t have to match yet.'**
+  String get goalYellowCross;
+
+  /// No description provided for @methodYellowCross.
+  ///
+  /// In en, this message translates to:
+  /// **'On top you see only the middle, a line or a corner of yellow edges. The same six turns work every time. Hold a line from left to right, and a corner with its arms to the back and the left. Repeat until the cross appears.'**
+  String get methodYellowCross;
+
+  /// No description provided for @lessonYellowEdges.
+  ///
+  /// In en, this message translates to:
+  /// **'Match the cross'**
+  String get lessonYellowEdges;
+
+  /// No description provided for @goalYellowEdges.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the edges of the yellow cross match the sides too.'**
+  String get goalYellowEdges;
+
+  /// No description provided for @methodYellowEdges.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the top until at least two edges match their sides. If they are neighbors, hold them at the back and the right. Then do the turns, and match the top again.'**
+  String get methodYellowEdges;
+
+  /// No description provided for @lessonYellowCorners.
+  ///
+  /// In en, this message translates to:
+  /// **'Place the corners'**
+  String get lessonYellowCorners;
+
+  /// No description provided for @goalYellowCorners.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring every top corner to its own place, even if it is twisted.'**
+  String get goalYellowCorners;
+
+  /// No description provided for @methodYellowCorners.
+  ///
+  /// In en, this message translates to:
+  /// **'Look for a corner that has the same three colors as the sides around it. Hold it at the front right, where it stays, while the turns move the other three around. If there is none, do the turns once from any side.'**
+  String get methodYellowCorners;
+
+  /// No description provided for @lessonFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Twist the corners'**
+  String get lessonFinish;
+
+  /// No description provided for @goalFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Twist the last corners, and the cube is solved!'**
+  String get goalFinish;
+
+  /// No description provided for @methodFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat the same turns on the front right corner until yellow is on top. Then turn only the top to bring the next corner there. The rest looks broken in between. Don\'t worry, it comes back with the last corner.'**
+  String get methodFinish;
+
+  /// No description provided for @stepHoldWhiteDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the cube with white at the bottom and yellow on top.'**
+  String get stepHoldWhiteDown;
+
+  /// No description provided for @stepHoldFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the whole cube until the {color} middle faces you.'**
+  String stepHoldFront(String color);
+
+  /// No description provided for @stepLiftEdge.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring a white edge up next to the yellow middle, with white facing up.'**
+  String get stepLiftEdge;
+
+  /// No description provided for @stepMatchEdge.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the top until the edge is above the side with its other color.'**
+  String get stepMatchEdge;
+
+  /// No description provided for @stepDropEdge.
+  ///
+  /// In en, this message translates to:
+  /// **'The colors match. Turn the front twice to drop the white edge down.'**
+  String get stepDropEdge;
+
+  /// No description provided for @stepCornerAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the top until the white corner is above its place, at the front right.'**
+  String get stepCornerAbove;
+
+  /// No description provided for @stepCornerRight.
+  ///
+  /// In en, this message translates to:
+  /// **'White faces right. These turns put the corner in its place.'**
+  String get stepCornerRight;
+
+  /// No description provided for @stepCornerFront.
+  ///
+  /// In en, this message translates to:
+  /// **'White faces you. These turns put the corner in its place.'**
+  String get stepCornerFront;
+
+  /// No description provided for @stepCornerTop.
+  ///
+  /// In en, this message translates to:
+  /// **'White faces up. Turn it to the side first.'**
+  String get stepCornerTop;
+
+  /// No description provided for @stepCornerOut.
+  ///
+  /// In en, this message translates to:
+  /// **'The white corner below is wrong. Bring it up to the top layer first.'**
+  String get stepCornerOut;
+
+  /// No description provided for @stepEdgeAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the top until the edge matches the middle in front of you.'**
+  String get stepEdgeAbove;
+
+  /// No description provided for @stepEdgeRight.
+  ///
+  /// In en, this message translates to:
+  /// **'This edge belongs on the right. These turns take it there.'**
+  String get stepEdgeRight;
+
+  /// No description provided for @stepEdgeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'This edge belongs on the left. These turns take it there.'**
+  String get stepEdgeLeft;
+
+  /// No description provided for @stepEdgeOut.
+  ///
+  /// In en, this message translates to:
+  /// **'The edge on the right is wrong. Take it out to the top layer first.'**
+  String get stepEdgeOut;
+
+  /// No description provided for @stepCrossLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the top until the yellow line goes from left to right.'**
+  String get stepCrossLine;
+
+  /// No description provided for @stepCrossCorner.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the top until the yellow arms point to the back and the left.'**
+  String get stepCrossCorner;
+
+  /// No description provided for @stepCrossTurns.
+  ///
+  /// In en, this message translates to:
+  /// **'These six turns build the yellow cross. You may need them up to three times.'**
+  String get stepCrossTurns;
+
+  /// No description provided for @stepMatchTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the top until most yellow edges match their sides.'**
+  String get stepMatchTop;
+
+  /// No description provided for @stepSwapEdges.
+  ///
+  /// In en, this message translates to:
+  /// **'These turns move the yellow edges that don\'t match yet.'**
+  String get stepSwapEdges;
+
+  /// No description provided for @stepCycleCorners.
+  ///
+  /// In en, this message translates to:
+  /// **'The front right corner stays. These turns move the other three around.'**
+  String get stepCycleCorners;
+
+  /// No description provided for @stepTwistCorner.
+  ///
+  /// In en, this message translates to:
+  /// **'Twist the front right corner until yellow is on top. The rest looks broken for now.'**
+  String get stepTwistCorner;
+
+  /// No description provided for @stepNextCorner.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn only the top, to bring the next twisted corner to the front right.'**
+  String get stepNextCorner;
+
+  /// No description provided for @stepLastTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the top until all the colors match.'**
+  String get stepLastTurn;
 }
 
 class _AppLocalizationsDelegate

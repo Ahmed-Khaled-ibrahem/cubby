@@ -1,5 +1,9 @@
+import 'dart:isolate';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../cube/beginner/beginner_solver.dart';
+import '../../cube/beginner/lesson_step.dart';
 import '../../cube/cube.dart';
 import '../../cube/cube_cubit.dart';
 import '../../cube/solver/cube_problem.dart';
@@ -47,8 +51,14 @@ class PaintCubit extends Cubit<PaintState> {
   void loadExample() =>
       _load(randomScramble().fold(Cube.solved, (cube, t) => cube.turned(t)));
 
-  /// Returns the solution, or null after reporting a [PaintState.problem].
-  Future<List<LayerTurn>?> solve() async {
+  /// Returns a short solution, or null after reporting a [PaintState.problem].
+  Future<List<LayerTurn>?> solve() => _run(FastSolver.solve);
+
+  /// Like [solve], but the solution explains every step.
+  Future<List<LessonStep>?> explain() =>
+      _run((cube) => Isolate.run(() => solveLikeBeginner(cube)));
+
+  Future<T?> _run<T>(Future<T?> Function(Cube cube) solver) async {
     final cube = _cube.state.cube;
     final selected = state.selected;
     final problem = FastSolver.check(cube);
@@ -57,15 +67,15 @@ class PaintCubit extends Cubit<PaintState> {
       return null;
     }
     emit(PaintState(selected: selected, isSolving: true));
-    final turns = await FastSolver.solve(cube);
+    final solution = await solver(cube);
     if (isClosed) return null;
     emit(
       PaintState(
         selected: selected,
-        problem: turns == null ? CubeProblem.noSolution : null,
+        problem: solution == null ? CubeProblem.noSolution : null,
       ),
     );
-    return turns;
+    return solution;
   }
 
   void loadScan(Cube cube) => _load(cube, isScanned: true);

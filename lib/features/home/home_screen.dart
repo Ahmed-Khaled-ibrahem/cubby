@@ -5,6 +5,7 @@ import '../../core/cube_backdrop.dart';
 import '../../cube/cube_cubit.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../free_play/free_play_screen.dart';
+import '../learn/learn_screen.dart';
 import '../settings/preferred_cube_view.dart';
 import '../settings/settings_screen.dart';
 import '../solve/paint_screen.dart';
@@ -57,6 +58,7 @@ class HomeScreen extends StatelessWidget {
                       icon: Icons.school_outlined,
                       title: l10n.learn,
                       hint: l10n.learnHint,
+                      onTap: () => open(const LearnScreen()),
                     ),
                     HomeAction(
                       icon: Icons.touch_app_outlined,

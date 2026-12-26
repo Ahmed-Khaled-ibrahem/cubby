@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/app_theme.dart';
 import 'features/home/home_screen.dart';
+import 'features/learn/progress_cubit.dart';
 import 'features/settings/settings_cubit.dart';
 import 'features/settings/settings_state.dart';
 import 'l10n/generated/app_localizations.dart';
@@ -12,8 +13,11 @@ class CubbyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => SettingsCubit(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => SettingsCubit()),
+        BlocProvider(create: (_) => ProgressCubit()),
+      ],
       child: BlocBuilder<SettingsCubit, SettingsState>(
         builder: (context, settings) => MaterialApp(
           onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,

@@ -6,8 +6,11 @@ import 'package:vector_math/vector_math.dart';
 /// The angle the cube is seen from: follows a finger, glides on after a flick
 /// and can ease back to where it started.
 class OrbitController {
+  OrbitController({bool fromBelow = false})
+    : _homePitch = fromBelow ? -_startPitch : _startPitch;
+
   static const _homeYaw = -0.62;
-  static const _homePitch = 0.5;
+  static const _startPitch = 0.5;
   static const _maxPitch = 1.35;
   static const _maxVelocity = 9.0;
   static const _idleSpinVelocity = 0.35;
@@ -16,7 +19,8 @@ class OrbitController {
   bool idleSpin = false;
 
   double _yaw = _homeYaw;
-  double _pitch = _homePitch;
+  final double _homePitch;
+  late double _pitch = _homePitch;
   double _yawVelocity = 0;
   double _pitchVelocity = 0;
   bool _returningHome = false;

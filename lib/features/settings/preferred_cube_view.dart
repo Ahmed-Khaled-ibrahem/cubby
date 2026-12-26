@@ -11,12 +11,14 @@ class PreferredCubeView extends StatelessWidget {
     super.key,
     this.idleSpin = false,
     this.canTurnLayers = true,
+    this.seenFromBelow = false,
     this.hint,
     this.onStickerTap,
   });
 
   final bool idleSpin;
   final bool canTurnLayers;
+  final bool seenFromBelow;
   final LayerTurn? hint;
   final ValueChanged<int>? onStickerTap;
 
@@ -29,6 +31,7 @@ class PreferredCubeView extends StatelessWidget {
       haptics: settings.haptics,
       idleSpin: idleSpin,
       canTurnLayers: canTurnLayers,
+      seenFromBelow: seenFromBelow,
       hint: hint,
       onStickerTap: onStickerTap,
     );

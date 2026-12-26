@@ -31,9 +31,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get freePlayHint => 'حرّك واخلط واستكشف';
 
   @override
-  String get comingSoon => 'قريبًا';
-
-  @override
   String get settings => 'الإعدادات';
 
   @override
@@ -292,4 +289,258 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scanGotIt => 'تم!';
+
+  @override
+  String get readAloud => 'اقرأ بصوت عالٍ';
+
+  @override
+  String get noVoice =>
+      'لا يوجد في هذا الهاتف صوت عربي يعمل دون إنترنت. يمكنك إضافته من إعدادات تحويل النص إلى كلام.';
+
+  @override
+  String get turnCubeLeft => 'أدر المكعب كله ربع لفة إلى اليسار';
+
+  @override
+  String get turnCubeRight => 'أدر المكعب كله ربع لفة إلى اليمين';
+
+  @override
+  String get turnCubeAround => 'أدر المكعب كله لترى وجهه الخلفي';
+
+  @override
+  String get turnCubeOver => 'اقلب المكعب كله كما يوضح السهم';
+
+  @override
+  String get teachTitle => 'تعلّم على مكعبي';
+
+  @override
+  String get teachHint => 'صوّر مكعبك أو لوّنه، وسنشرح لك كل خطوة';
+
+  @override
+  String get teachStart => 'اشرح لي خطوة بخطوة';
+
+  @override
+  String get guideDone => 'تم! أحسنت.';
+
+  @override
+  String lessonsDone(int done, int total) {
+    return 'أكملت $done من $total دروس';
+  }
+
+  @override
+  String get partExplain => 'اقرأ';
+
+  @override
+  String get partWatch => 'شاهد';
+
+  @override
+  String get partPractice => 'تدرّب';
+
+  @override
+  String get watchIt => 'شاهد الطريقة';
+
+  @override
+  String get tryIt => 'جرّبه بنفسك';
+
+  @override
+  String get anotherExample => 'مثال آخر';
+
+  @override
+  String get anotherCube => 'مكعب آخر';
+
+  @override
+  String get nextLesson => 'الدرس التالي';
+
+  @override
+  String get yourTurn => 'دورك الآن';
+
+  @override
+  String get hint => 'تلميح';
+
+  @override
+  String get showHints => 'أظهر التلميحات';
+
+  @override
+  String get hideHints => 'أخفِ التلميحات';
+
+  @override
+  String get practiceDone => 'لقد نجحت!';
+
+  @override
+  String get dragToLook =>
+      'اسحب المكعب لتراه من كل الجهات. الملصقات الرمادية لا تهم الآن.';
+
+  @override
+  String get lessonBasics => 'تعرّف على مكعبك';
+
+  @override
+  String get goalBasics => 'القطع وحروف الحركات.';
+
+  @override
+  String get methodBasics =>
+      'قطع المنتصف لا تتحرك أبدًا، لذلك يدل المنتصف على لون الوجه. للحافة لونان وللزاوية ثلاثة ألوان.\n\nكل حرف يدير وجهًا واحدًا: R الأيمن، وL الأيسر، وU العلوي، وD السفلي، وF الأمامي، وB الخلفي. الحرف وحده يعني مع عقارب الساعة كأنك تنظر إلى ذلك الوجه مباشرة. العلامة \' تعني العكس، والرقم 2 يعني مرتين. أما الحروف الصغيرة x وy وz فتدير المكعب كله.';
+
+  @override
+  String get lessonWhiteCross => 'الصليب الأبيض';
+
+  @override
+  String get goalWhiteCross =>
+      'كوّن صليبًا أبيض في الأسفل، بحيث تطابق كل حافة لون المنتصف في جانبها.';
+
+  @override
+  String get methodWhiteCross =>
+      'أمسك المكعب والأصفر في الأعلى. ارفع أولًا الحواف البيضاء الأربع حول المنتصف الأصفر. ثم أدر الطبقة العلوية حتى تصبح الحافة فوق الوجه المطابق للونها الآخر، وأدر ذلك الوجه مرتين لتنزل إلى الأسفل.';
+
+  @override
+  String get lessonWhiteCorners => 'الزوايا البيضاء';
+
+  @override
+  String get goalWhiteCorners => 'أكمل الطبقة البيضاء كلها في الأسفل.';
+
+  @override
+  String get methodWhiteCorners =>
+      'ابحث عن زاوية بيضاء في الطبقة العلوية وضعها فوق مكانها، بين الوجهين المطابقين للونيها الآخرين. قد يتجه الأبيض إلى اليمين أو نحوك أو إلى الأعلى، ولكل حالة حركات قصيرة.';
+
+  @override
+  String get lessonMiddleEdges => 'الطبقة الوسطى';
+
+  @override
+  String get goalMiddleEdges => 'ضع الحواف الأربع في الطبقة الوسطى.';
+
+  @override
+  String get methodMiddleEdges =>
+      'ابحث في الأعلى عن حافة ليس فيها أصفر. أدر الطبقة العلوية حتى يطابق لونها الأمامي المنتصف الذي تحته. ولونها العلوي يخبرك هل تذهب إلى اليمين أم إلى اليسار.';
+
+  @override
+  String get lessonYellowCross => 'الصليب الأصفر';
+
+  @override
+  String get goalYellowCross =>
+      'كوّن صليبًا أصفر في الأعلى. لا يلزم أن تتطابق الجوانب الآن.';
+
+  @override
+  String get methodYellowCross =>
+      'سترى في الأعلى المنتصف وحده، أو خطًا، أو زاوية من الحواف الصفراء. الحركات الست نفسها تنفع في كل مرة. اجعل الخط من اليسار إلى اليمين، واجعل ذراعي الزاوية إلى الخلف واليسار. كرر حتى يظهر الصليب.';
+
+  @override
+  String get lessonYellowEdges => 'طابق الصليب';
+
+  @override
+  String get goalYellowEdges => 'اجعل حواف الصليب الأصفر تطابق الجوانب أيضًا.';
+
+  @override
+  String get methodYellowEdges =>
+      'أدر الطبقة العلوية حتى تطابق حافتان على الأقل جانبيهما. إن كانتا متجاورتين فاجعلهما في الخلف واليمين. ثم نفّذ الحركات وطابق الطبقة العلوية من جديد.';
+
+  @override
+  String get lessonYellowCorners => 'ضع الزوايا في أماكنها';
+
+  @override
+  String get goalYellowCorners =>
+      'ضع كل زاوية علوية في مكانها، حتى لو كانت ملتوية.';
+
+  @override
+  String get methodYellowCorners =>
+      'ابحث عن زاوية تحمل ألوان الوجوه الثلاثة المحيطة بها. اجعلها في الأمام إلى اليمين حيث تبقى ثابتة، بينما تنقل الحركات الزوايا الثلاث الأخرى. إن لم تجد واحدة فنفّذ الحركات مرة من أي جهة.';
+
+  @override
+  String get lessonFinish => 'لُفّ الزوايا';
+
+  @override
+  String get goalFinish => 'لُفّ الزوايا الأخيرة فيُحل المكعب!';
+
+  @override
+  String get methodFinish =>
+      'كرر الحركات نفسها على الزاوية الأمامية اليمنى حتى يصبح الأصفر في الأعلى. ثم أدر الطبقة العلوية وحدها لتأتي الزاوية التالية. سيبدو الباقي مختلطًا أثناء ذلك، فلا تقلق، سيعود مع الزاوية الأخيرة.';
+
+  @override
+  String get stepHoldWhiteDown =>
+      'أمسك المكعب والأبيض في الأسفل والأصفر في الأعلى.';
+
+  @override
+  String stepHoldFront(String color) {
+    return 'أدر المكعب كله حتى يصبح المنتصف ال$color أمامك.';
+  }
+
+  @override
+  String get stepLiftEdge =>
+      'ارفع حافة بيضاء إلى جوار المنتصف الأصفر، والأبيض إلى الأعلى.';
+
+  @override
+  String get stepMatchEdge =>
+      'أدر الطبقة العلوية حتى تصبح الحافة فوق الوجه المطابق للونها الآخر.';
+
+  @override
+  String get stepDropEdge =>
+      'تطابقت الألوان. أدر الوجه الأمامي مرتين لتنزل الحافة البيضاء.';
+
+  @override
+  String get stepCornerAbove =>
+      'أدر الطبقة العلوية حتى تصبح الزاوية البيضاء فوق مكانها، في الأمام إلى اليمين.';
+
+  @override
+  String get stepCornerRight =>
+      'الأبيض يتجه إلى اليمين. هذه الحركات تضع الزاوية في مكانها.';
+
+  @override
+  String get stepCornerFront =>
+      'الأبيض يتجه نحوك. هذه الحركات تضع الزاوية في مكانها.';
+
+  @override
+  String get stepCornerTop =>
+      'الأبيض يتجه إلى الأعلى. اجعله يتجه إلى الجانب أولًا.';
+
+  @override
+  String get stepCornerOut =>
+      'الزاوية البيضاء في الأسفل ليست صحيحة. أخرجها إلى الطبقة العلوية أولًا.';
+
+  @override
+  String get stepEdgeAbove =>
+      'أدر الطبقة العلوية حتى تطابق الحافة لون المنتصف الذي أمامك.';
+
+  @override
+  String get stepEdgeRight =>
+      'مكان هذه الحافة على اليمين. هذه الحركات تنقلها إليه.';
+
+  @override
+  String get stepEdgeLeft =>
+      'مكان هذه الحافة على اليسار. هذه الحركات تنقلها إليه.';
+
+  @override
+  String get stepEdgeOut =>
+      'الحافة التي على اليمين ليست صحيحة. أخرجها إلى الطبقة العلوية أولًا.';
+
+  @override
+  String get stepCrossLine =>
+      'أدر الطبقة العلوية حتى يصبح الخط الأصفر من اليسار إلى اليمين.';
+
+  @override
+  String get stepCrossCorner =>
+      'أدر الطبقة العلوية حتى تتجه الذراعان الصفراوان إلى الخلف واليسار.';
+
+  @override
+  String get stepCrossTurns =>
+      'هذه الحركات الست تبني الصليب الأصفر. قد تحتاج إليها حتى ثلاث مرات.';
+
+  @override
+  String get stepMatchTop =>
+      'أدر الطبقة العلوية حتى تطابق أكثر الحواف الصفراء جوانبها.';
+
+  @override
+  String get stepSwapEdges =>
+      'هذه الحركات تنقل الحواف الصفراء التي لم تتطابق بعد.';
+
+  @override
+  String get stepCycleCorners =>
+      'تبقى الزاوية الأمامية اليمنى ثابتة، وتنقل هذه الحركات الزوايا الثلاث الأخرى.';
+
+  @override
+  String get stepTwistCorner =>
+      'لُفّ الزاوية الأمامية اليمنى حتى يصبح الأصفر في الأعلى. سيبدو الباقي مختلطًا الآن.';
+
+  @override
+  String get stepNextCorner =>
+      'أدر الطبقة العلوية وحدها لتأتي الزاوية الملتوية التالية إلى الأمام واليمين.';
+
+  @override
+  String get stepLastTurn => 'أدر الطبقة العلوية حتى تتطابق كل الألوان.';
 }

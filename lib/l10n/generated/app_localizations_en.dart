@@ -31,9 +31,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get freePlayHint => 'Turn, scramble and explore';
 
   @override
-  String get comingSoon => 'Soon';
-
-  @override
   String get settings => 'Settings';
 
   @override
@@ -289,4 +286,259 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanGotIt => 'Got it!';
+
+  @override
+  String get readAloud => 'Read aloud';
+
+  @override
+  String get noVoice =>
+      'This phone has no offline voice for English. You can add one in the phone\'s text-to-speech settings.';
+
+  @override
+  String get turnCubeLeft => 'Turn the whole cube a quarter to the left';
+
+  @override
+  String get turnCubeRight => 'Turn the whole cube a quarter to the right';
+
+  @override
+  String get turnCubeAround => 'Turn the whole cube to see its back';
+
+  @override
+  String get turnCubeOver => 'Tip the whole cube over as the arrow shows';
+
+  @override
+  String get teachTitle => 'Learn on my cube';
+
+  @override
+  String get teachHint =>
+      'Scan or color your cube, and every step is explained';
+
+  @override
+  String get teachStart => 'Explain step by step';
+
+  @override
+  String get guideDone => 'Done! Well done.';
+
+  @override
+  String lessonsDone(int done, int total) {
+    return '$done of $total lessons done';
+  }
+
+  @override
+  String get partExplain => 'Read';
+
+  @override
+  String get partWatch => 'Watch';
+
+  @override
+  String get partPractice => 'Practice';
+
+  @override
+  String get watchIt => 'Watch how';
+
+  @override
+  String get tryIt => 'Try it';
+
+  @override
+  String get anotherExample => 'Other example';
+
+  @override
+  String get anotherCube => 'Another cube';
+
+  @override
+  String get nextLesson => 'Next lesson';
+
+  @override
+  String get yourTurn => 'Your turn';
+
+  @override
+  String get hint => 'Hint';
+
+  @override
+  String get showHints => 'Show hints';
+
+  @override
+  String get hideHints => 'Hide hints';
+
+  @override
+  String get practiceDone => 'You did it!';
+
+  @override
+  String get dragToLook =>
+      'Drag the cube to see it from all sides. Gray stickers don\'t matter yet.';
+
+  @override
+  String get lessonBasics => 'Know your cube';
+
+  @override
+  String get goalBasics => 'The pieces and the letters for turns.';
+
+  @override
+  String get methodBasics =>
+      'The middles never move, so the middle shows which color a side will have. Edges have two colors and corners have three.\n\nEach letter turns one side: R is right, L is left, U is top, D is bottom, F is front and B is back. A letter alone means clockwise, as if you look straight at that side. A mark like \' means the other way, and 2 means twice. The small letters x, y and z turn the whole cube.';
+
+  @override
+  String get lessonWhiteCross => 'White cross';
+
+  @override
+  String get goalWhiteCross =>
+      'Make a white cross at the bottom. Each edge also matches the middle on its side.';
+
+  @override
+  String get methodWhiteCross =>
+      'Hold the cube with yellow on top. First bring the four white edges up around the yellow middle. Then turn the top until an edge is above the side with its other color, and turn that side twice to drop it down.';
+
+  @override
+  String get lessonWhiteCorners => 'White corners';
+
+  @override
+  String get goalWhiteCorners => 'Finish the whole white layer at the bottom.';
+
+  @override
+  String get methodWhiteCorners =>
+      'Find a white corner in the top layer and bring it above its place, between the two sides with its other colors. White can face right, face you or face up, and each case has its own short turns.';
+
+  @override
+  String get lessonMiddleEdges => 'Middle layer';
+
+  @override
+  String get goalMiddleEdges => 'Fill in the four edges of the middle layer.';
+
+  @override
+  String get methodMiddleEdges =>
+      'Look for an edge on top without yellow. Turn the top until its front color matches the middle below it. Its top color tells you whether it goes to the right or to the left.';
+
+  @override
+  String get lessonYellowCross => 'Yellow cross';
+
+  @override
+  String get goalYellowCross =>
+      'Make a yellow cross on top. The sides don\'t have to match yet.';
+
+  @override
+  String get methodYellowCross =>
+      'On top you see only the middle, a line or a corner of yellow edges. The same six turns work every time. Hold a line from left to right, and a corner with its arms to the back and the left. Repeat until the cross appears.';
+
+  @override
+  String get lessonYellowEdges => 'Match the cross';
+
+  @override
+  String get goalYellowEdges =>
+      'Make the edges of the yellow cross match the sides too.';
+
+  @override
+  String get methodYellowEdges =>
+      'Turn the top until at least two edges match their sides. If they are neighbors, hold them at the back and the right. Then do the turns, and match the top again.';
+
+  @override
+  String get lessonYellowCorners => 'Place the corners';
+
+  @override
+  String get goalYellowCorners =>
+      'Bring every top corner to its own place, even if it is twisted.';
+
+  @override
+  String get methodYellowCorners =>
+      'Look for a corner that has the same three colors as the sides around it. Hold it at the front right, where it stays, while the turns move the other three around. If there is none, do the turns once from any side.';
+
+  @override
+  String get lessonFinish => 'Twist the corners';
+
+  @override
+  String get goalFinish => 'Twist the last corners, and the cube is solved!';
+
+  @override
+  String get methodFinish =>
+      'Repeat the same turns on the front right corner until yellow is on top. Then turn only the top to bring the next corner there. The rest looks broken in between. Don\'t worry, it comes back with the last corner.';
+
+  @override
+  String get stepHoldWhiteDown =>
+      'Hold the cube with white at the bottom and yellow on top.';
+
+  @override
+  String stepHoldFront(String color) {
+    return 'Turn the whole cube until the $color middle faces you.';
+  }
+
+  @override
+  String get stepLiftEdge =>
+      'Bring a white edge up next to the yellow middle, with white facing up.';
+
+  @override
+  String get stepMatchEdge =>
+      'Turn the top until the edge is above the side with its other color.';
+
+  @override
+  String get stepDropEdge =>
+      'The colors match. Turn the front twice to drop the white edge down.';
+
+  @override
+  String get stepCornerAbove =>
+      'Turn the top until the white corner is above its place, at the front right.';
+
+  @override
+  String get stepCornerRight =>
+      'White faces right. These turns put the corner in its place.';
+
+  @override
+  String get stepCornerFront =>
+      'White faces you. These turns put the corner in its place.';
+
+  @override
+  String get stepCornerTop => 'White faces up. Turn it to the side first.';
+
+  @override
+  String get stepCornerOut =>
+      'The white corner below is wrong. Bring it up to the top layer first.';
+
+  @override
+  String get stepEdgeAbove =>
+      'Turn the top until the edge matches the middle in front of you.';
+
+  @override
+  String get stepEdgeRight =>
+      'This edge belongs on the right. These turns take it there.';
+
+  @override
+  String get stepEdgeLeft =>
+      'This edge belongs on the left. These turns take it there.';
+
+  @override
+  String get stepEdgeOut =>
+      'The edge on the right is wrong. Take it out to the top layer first.';
+
+  @override
+  String get stepCrossLine =>
+      'Turn the top until the yellow line goes from left to right.';
+
+  @override
+  String get stepCrossCorner =>
+      'Turn the top until the yellow arms point to the back and the left.';
+
+  @override
+  String get stepCrossTurns =>
+      'These six turns build the yellow cross. You may need them up to three times.';
+
+  @override
+  String get stepMatchTop =>
+      'Turn the top until most yellow edges match their sides.';
+
+  @override
+  String get stepSwapEdges =>
+      'These turns move the yellow edges that don\'t match yet.';
+
+  @override
+  String get stepCycleCorners =>
+      'The front right corner stays. These turns move the other three around.';
+
+  @override
+  String get stepTwistCorner =>
+      'Twist the front right corner until yellow is on top. The rest looks broken for now.';
+
+  @override
+  String get stepNextCorner =>
+      'Turn only the top, to bring the next twisted corner to the front right.';
+
+  @override
+  String get stepLastTurn => 'Turn the top until all the colors match.';
 }

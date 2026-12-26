@@ -6,12 +6,15 @@ import '../../cube/cube.dart';
 import '../../cube/cube_cubit.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'paint_cubit.dart';
+import 'paint_goal.dart';
 import 'paint_panel.dart';
 import 'solve_cube_view.dart';
 
 /// Where the user copies the colors of a real cube.
 class PaintScreen extends StatelessWidget {
-  const PaintScreen({super.key});
+  const PaintScreen({super.key, this.goal = PaintGoal.solve});
+
+  final PaintGoal goal;
 
   @override
   Widget build(BuildContext context) {
@@ -20,13 +23,15 @@ class PaintScreen extends StatelessWidget {
         BlocProvider(create: (_) => CubeCubit(Cube.unpainted)),
         BlocProvider(create: (context) => PaintCubit(context.read())),
       ],
-      child: const _PaintView(),
+      child: _PaintView(goal),
     );
   }
 }
 
 class _PaintView extends StatelessWidget {
-  const _PaintView();
+  const _PaintView(this.goal);
+
+  final PaintGoal goal;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +59,7 @@ class _PaintView extends StatelessWidget {
           child: Column(
             children: [
               Expanded(child: SolveCubeView(onStickerTap: cubit.paint)),
-              const PaintPanel(),
+              PaintPanel(goal: goal),
             ],
           ),
         ),

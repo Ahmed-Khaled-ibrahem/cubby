@@ -25,6 +25,7 @@ class CubeView extends StatefulWidget {
     this.haptics = true,
     this.idleSpin = false,
     this.canTurnLayers = true,
+    this.seenFromBelow = false,
     this.hint,
     this.onStickerTap,
   });
@@ -41,6 +42,9 @@ class CubeView extends StatefulWidget {
   /// Whether a finger can turn layers. If not, dragging always orbits.
   final bool canTurnLayers;
 
+  /// Whether the bottom shows at first, instead of the top.
+  final bool seenFromBelow;
+
   /// A turn to point out with an arrow.
   final LayerTurn? hint;
 
@@ -53,7 +57,9 @@ class CubeView extends StatefulWidget {
 
 class _CubeViewState extends State<CubeView> {
   final SceneViewController _view = SceneViewController();
-  final OrbitController _orbit = OrbitController();
+  late final OrbitController _orbit = OrbitController(
+    fromBelow: widget.seenFromBelow,
+  );
 
   // Both stay null until the engine is ready, or if the phone can't run it.
   CubeStage? _stage;

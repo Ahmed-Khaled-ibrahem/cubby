@@ -67,7 +67,7 @@ class _TurnStripState extends State<TurnStrip> {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
-                turnNotation(turn.face!, turn.clockwiseQuarters),
+                turnNotation(turn),
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                   color: isCurrent

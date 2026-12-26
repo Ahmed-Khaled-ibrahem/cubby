@@ -5,15 +5,19 @@ import '../../cube/cube.dart';
 import '../../cube/cube_cubit.dart';
 import '../../l10n/cube_texts.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../learn/teach_screen.dart';
 import '../scan/scan_screen.dart';
 import '../settings/settings_cubit.dart';
 import 'color_palette.dart';
 import 'paint_cubit.dart';
+import 'paint_goal.dart';
 import 'solution_screen.dart';
 
 /// What to do next, the colors to paint with, and the scan and solve buttons.
 class PaintPanel extends StatelessWidget {
-  const PaintPanel({super.key});
+  const PaintPanel({super.key, required this.goal});
+
+  final PaintGoal goal;
 
   Future<void> _scan(BuildContext context) async {
     final cubit = context.read<PaintCubit>();
@@ -24,14 +28,20 @@ class PaintPanel extends StatelessWidget {
 
   Future<void> _solve(BuildContext context) async {
     final navigator = Navigator.of(context);
+    final cubit = context.read<PaintCubit>();
     final cube = context.read<CubeCubit>().state.cube;
-    final turns = await context.read<PaintCubit>().solve();
-    if (turns == null || !navigator.mounted) return;
-    await navigator.push(
-      MaterialPageRoute<void>(
-        builder: (_) => SolutionScreen(cube: cube, turns: turns),
-      ),
-    );
+    final screen = switch (goal) {
+      PaintGoal.solve => switch (await cubit.solve()) {
+        null => null,
+        final turns => SolutionScreen(cube: cube, turns: turns),
+      },
+      PaintGoal.teach => switch (await cubit.explain()) {
+        null => null,
+        final steps => TeachScreen(cube: cube, steps: steps),
+      },
+    };
+    if (screen == null || !navigator.mounted) return;
+    await navigator.push(MaterialPageRoute<void>(builder: (_) => screen));
   }
 
   @override
@@ -99,7 +109,9 @@ class PaintPanel extends StatelessWidget {
             )
           : Text(
               cube.isComplete
-                  ? l10n.showSolution
+                  ? goal == PaintGoal.teach
+                        ? l10n.teachStart
+                        : l10n.showSolution
                   : l10n.stickersLeft(cube.count(null)),
             ),
     );
