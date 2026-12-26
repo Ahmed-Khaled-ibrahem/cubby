@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_scene/scene.dart' hide Material;
 import 'package:material_ui/material_ui.dart';
 
+import '../cube/cube.dart';
 import '../cube/cube_cubit.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'cube_look.dart';
@@ -23,6 +24,9 @@ class CubeView extends StatefulWidget {
     this.turnSpeed = 1,
     this.haptics = true,
     this.idleSpin = false,
+    this.canTurnLayers = true,
+    this.hint,
+    this.onStickerTap,
   });
 
   final CubeLook look;
@@ -33,6 +37,15 @@ class CubeView extends StatefulWidget {
 
   /// Whether the cube slowly spins while nobody touches it.
   final bool idleSpin;
+
+  /// Whether a finger can turn layers. If not, dragging always orbits.
+  final bool canTurnLayers;
+
+  /// A turn to point out with an arrow.
+  final LayerTurn? hint;
+
+  /// Called with the index in [Facelet.all] of a tapped sticker.
+  final ValueChanged<int>? onStickerTap;
 
   @override
   State<CubeView> createState() => _CubeViewState();
@@ -68,6 +81,7 @@ class _CubeViewState extends State<CubeView> {
     if (widget.look != oldWidget.look) _stage?.look = widget.look;
     _updateIdleSpin();
     _configurePlayer();
+    _stage?.hint = widget.hint;
     _view.requestFrame();
   }
 
@@ -85,6 +99,7 @@ class _CubeViewState extends State<CubeView> {
       // Settings may have changed while the engine was starting.
       stage
         ..look = widget.look
+        ..hint = widget.hint
         ..showCube(cubit.state.cube);
       setState(() {
         _stage = stage;
@@ -130,7 +145,9 @@ class _CubeViewState extends State<CubeView> {
     final player = _player!;
     _orbit.hold();
     player.finishDrag();
-    _pressPosition = player.canDrag ? details.localPosition : null;
+    _pressPosition = widget.canTurnLayers && player.canDrag
+        ? details.localPosition
+        : null;
   }
 
   void _onPanUpdate(DragUpdateDetails details) {
@@ -163,6 +180,11 @@ class _CubeViewState extends State<CubeView> {
     _orbit.release(player.isDragging ? Offset.zero : velocity * _orbitPerPixel);
     player.releaseDrag(velocity);
     _view.requestFrame();
+  }
+
+  void _onTapUp(TapUpDetails details) {
+    final sticker = _stage!.stickerAt(details.localPosition, _orbit.rotation);
+    if (sticker != null) widget.onStickerTap!(sticker);
   }
 
   void _onDoubleTap() {
@@ -206,7 +228,9 @@ class _CubeViewState extends State<CubeView> {
               onPanUpdate: _onPanUpdate,
               onPanEnd: _onPanEnd,
               onPanCancel: _onPanCancel,
-              onDoubleTap: _onDoubleTap,
+              onTapUp: widget.onStickerTap == null ? null : _onTapUp,
+              // Waiting for a second tap would delay every sticker tap.
+              onDoubleTap: widget.onStickerTap == null ? _onDoubleTap : null,
               child: SceneView(
                 stage.scene,
                 camera: stage.camera,

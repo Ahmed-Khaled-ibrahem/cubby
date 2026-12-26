@@ -9,13 +9,17 @@ import 'cube_look.dart';
 import 'cube_model.dart';
 import 'layer_drag.dart';
 import 'layer_picker.dart';
+import 'turn_arrow.dart';
 
 /// Everything that is drawn: the cube, its lighting and the camera.
 class CubeStage {
   CubeStage._(this._cube, CubeLook look) : _model = CubeModel(look) {
     _model.showStickers(_cube);
-    scene
+    _pivot
       ..add(_model.root)
+      ..add(_arrow.node);
+    scene
+      ..add(_pivot)
       ..environmentIntensity = 0.9
       ..directionalLight = DirectionalLight(
         direction: vm.Vector3(-0.45, -0.9, -0.8),
@@ -36,6 +40,10 @@ class CubeStage {
   final PerspectiveCamera camera = PerspectiveCamera(
     fovRadiansY: 32 * vm.degrees2Radians,
   );
+
+  /// Carries the viewing angle for the cube and the arrow around it.
+  final Node _pivot = Node(name: 'pivot');
+  final TurnArrow _arrow = TurnArrow();
   CubeModel _model;
   Cube _cube;
   Size _size = Size.zero;
@@ -43,14 +51,15 @@ class CubeStage {
   void dispose() => scene.dispose();
 
   set look(CubeLook look) {
-    final orbit = _model.root.localTransform.clone();
-    scene.remove(_model.root);
+    _pivot.remove(_model.root);
     _model = CubeModel(look)..showStickers(_cube);
-    _model.root.localTransform = orbit;
-    scene.add(_model.root);
+    _pivot.add(_model.root);
   }
 
-  set orbit(vm.Matrix4 value) => _model.root.localTransform = value;
+  set orbit(vm.Matrix4 value) => _pivot.localTransform = value;
+
+  /// The turn that an arrow points out, if any.
+  set hint(LayerTurn? turn) => _arrow.show(turn);
 
   /// Keeps the whole cube visible whatever the shape of the view.
   set size(Size value) {
@@ -66,6 +75,14 @@ class CubeStage {
 
   void turnLayer(int axis, int layer, double angle) =>
       _model.turnLayer(axis, layer, angle);
+
+  /// The index of the sticker at [position], or null beside the cube.
+  int? stickerAt(Offset position, vm.Matrix4 orbit) => hitCube(
+    position: position,
+    camera: camera,
+    viewSize: _size.toSize2D(),
+    orbit: orbit,
+  )?.facelet;
 
   /// See [pickLayer].
   LayerDrag? pick(Offset press, Offset travel, vm.Matrix4 orbit) => pickLayer(

@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' show Color;
 
 import 'package:flutter_scene/scene.dart';
 import 'package:vector_math/vector_math.dart';
@@ -18,16 +19,11 @@ class CubeModel {
   CubeModel(CubeLook look)
     : _materials = {
         for (final MapEntry(key: face, value: color) in look.colors.entries)
-          face: PhysicallyBasedMaterial()
-            ..setBaseColor(color.toRgba())
-            ..metallicFactor = 0
-            ..roughnessFactor = look.tileRoughness,
+          face: _plastic(color, look.tileRoughness),
+        null: _plastic(CubeLook.unknownColor, look.tileRoughness),
       } {
     final bodyGeometry = roundedCube(size: _cubieSize, radius: look.edgeRadius);
-    final body = PhysicallyBasedMaterial()
-      ..setBaseColor(look.bodyColor.toRgba())
-      ..metallicFactor = 0
-      ..roughnessFactor = look.bodyRoughness;
+    final body = _plastic(look.bodyColor, look.bodyRoughness);
     final tile = stickerTile(
       size: look.tileSize,
       cornerRadius: look.tileCornerRadius,
@@ -73,7 +69,14 @@ class CubeModel {
   final Map<GridVector, Node> _slots = {};
   final List<Mesh> _stickers = [];
 
-  final Map<CubeFace, PhysicallyBasedMaterial> _materials;
+  /// The material of each color, with null for an unknown one.
+  final Map<CubeFace?, PhysicallyBasedMaterial> _materials;
+
+  static PhysicallyBasedMaterial _plastic(Color color, double roughness) =>
+      PhysicallyBasedMaterial()
+        ..setBaseColor(color.toRgba())
+        ..metallicFactor = 0
+        ..roughnessFactor = roughness;
 
   void showStickers(Cube cube) {
     for (final (i, mesh) in _stickers.indexed) {

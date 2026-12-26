@@ -71,6 +71,9 @@ enum CubeLook {
     required this.colors,
   });
 
+  /// Stickers whose color isn't known yet.
+  static const unknownColor = Color(0xFF7C808A);
+
   // Sizes are relative to one cubie, which is one unit wide.
   final Color bodyColor;
   final double bodyRoughness;

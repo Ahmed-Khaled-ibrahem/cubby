@@ -1,14 +1,24 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../cube/cube.dart';
 import '../../cube_3d/cube_view.dart';
 import 'settings_cubit.dart';
 
 /// A [CubeView] that looks and moves the way the user chose in the settings.
 class PreferredCubeView extends StatelessWidget {
-  const PreferredCubeView({super.key, this.idleSpin = false});
+  const PreferredCubeView({
+    super.key,
+    this.idleSpin = false,
+    this.canTurnLayers = true,
+    this.hint,
+    this.onStickerTap,
+  });
 
   final bool idleSpin;
+  final bool canTurnLayers;
+  final LayerTurn? hint;
+  final ValueChanged<int>? onStickerTap;
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +28,9 @@ class PreferredCubeView extends StatelessWidget {
       turnSpeed: settings.turnSpeed.factor,
       haptics: settings.haptics,
       idleSpin: idleSpin,
+      canTurnLayers: canTurnLayers,
+      hint: hint,
+      onStickerTap: onStickerTap,
     );
   }
 }
