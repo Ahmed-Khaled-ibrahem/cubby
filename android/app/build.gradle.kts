@@ -19,7 +19,9 @@ android {
         applicationId = "com.cubby.by.ahmed.cubby"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // Android 10: covers phones from the past five years, and 64-bit phones
+        // must support Vulkan 1.1 from here on, which the 3D cube renders with.
+        minSdk = 29
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
