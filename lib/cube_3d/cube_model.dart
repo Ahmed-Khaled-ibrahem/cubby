@@ -1,20 +1,11 @@
 import 'dart:math';
 
 import 'package:flutter_scene/scene.dart';
-import 'package:material_ui/material_ui.dart' show Color;
 import 'package:vector_math/vector_math.dart';
 
 import '../cube/cube.dart';
 import 'cube_geometry.dart';
-
-const Map<CubeFace, Color> stickerColors = {
-  CubeFace.u: Color(0xFFF4F5F7),
-  CubeFace.r: Color(0xFFD0142C),
-  CubeFace.f: Color(0xFF0B9B4A),
-  CubeFace.d: Color(0xFFFFD000),
-  CubeFace.l: Color(0xFFFF6A00),
-  CubeFace.b: Color(0xFF0B51C5),
-};
+import 'cube_look.dart';
 
 /// The scene nodes of the cube.
 ///
@@ -24,17 +15,24 @@ const Map<CubeFace, Color> stickerColors = {
 ///
 /// Create it only after `Scene.initializeStaticResources` has completed.
 class CubeModel {
-  CubeModel() {
-    final bodyGeometry = roundedCube(size: 0.985, radius: 0.1);
+  CubeModel(CubeLook look)
+    : _materials = {
+        for (final MapEntry(key: face, value: color) in look.colors.entries)
+          face: PhysicallyBasedMaterial()
+            ..setBaseColor(color.toRgba())
+            ..metallicFactor = 0
+            ..roughnessFactor = look.tileRoughness,
+      } {
+    final bodyGeometry = roundedCube(size: _cubieSize, radius: look.edgeRadius);
     final body = PhysicallyBasedMaterial()
-      ..setBaseColor(const Color(0xFF15161A).toRgba())
+      ..setBaseColor(look.bodyColor.toRgba())
       ..metallicFactor = 0
-      ..roughnessFactor = 0.42;
+      ..roughnessFactor = look.bodyRoughness;
     final tile = stickerTile(
-      size: 0.84,
-      cornerRadius: 0.15,
-      height: 0.035,
-      bevel: 0.028,
+      size: look.tileSize,
+      cornerRadius: look.tileCornerRadius,
+      height: look.tileHeight,
+      bevel: look.tileBevel,
     );
 
     for (var x = -1; x <= 1; x++) {
@@ -57,7 +55,7 @@ class CubeModel {
       _slots[facelet.position]!.add(
         Node(
           localTransform: Matrix4.compose(
-            normal * (0.985 / 2 - 0.002),
+            normal * (_cubieSize / 2 - 0.002),
             _fromUpTo(facelet.normal),
             Vector3.all(1),
           ),
@@ -68,17 +66,14 @@ class CubeModel {
     }
   }
 
+  /// Slightly under one unit, so neighbours show a thin gap.
+  static const _cubieSize = 0.985;
+
   final Node root = Node(name: 'cube');
   final Map<GridVector, Node> _slots = {};
   final List<Mesh> _stickers = [];
 
-  final Map<CubeFace, PhysicallyBasedMaterial> _materials = {
-    for (final MapEntry(key: face, value: color) in stickerColors.entries)
-      face: PhysicallyBasedMaterial()
-        ..setBaseColor(color.toRgba())
-        ..metallicFactor = 0
-        ..roughnessFactor = 0.24,
-  };
+  final Map<CubeFace, PhysicallyBasedMaterial> _materials;
 
   void showStickers(Cube cube) {
     for (final (i, mesh) in _stickers.indexed) {
