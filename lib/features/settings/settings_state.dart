@@ -1,0 +1,67 @@
+import 'package:material_ui/material_ui.dart' show ThemeMode;
+
+import '../../cube_3d/cube_look.dart';
+
+enum AppLanguage { system, en, ar }
+
+enum TurnSpeed {
+  slow(0.5),
+  normal(1),
+  fast(1.8);
+
+  const TurnSpeed(this.factor);
+
+  final double factor;
+}
+
+class SettingsState {
+  const SettingsState({
+    this.language = AppLanguage.system,
+    this.themeMode = ThemeMode.system,
+    this.look = CubeLook.glossy,
+    this.turnSpeed = TurnSpeed.normal,
+    this.haptics = true,
+  });
+
+  /// Values that are missing or no longer exist fall back to their defaults.
+  factory SettingsState.fromJson(Map<String, dynamic> json) {
+    const defaults = SettingsState();
+    T read<T extends Enum>(String key, List<T> values, T fallback) =>
+        values.asNameMap()[json[key]] ?? fallback;
+    return SettingsState(
+      language: read('language', AppLanguage.values, defaults.language),
+      themeMode: read('themeMode', ThemeMode.values, defaults.themeMode),
+      look: read('look', CubeLook.values, defaults.look),
+      turnSpeed: read('turnSpeed', TurnSpeed.values, defaults.turnSpeed),
+      haptics: json['haptics'] as bool? ?? defaults.haptics,
+    );
+  }
+
+  final AppLanguage language;
+  final ThemeMode themeMode;
+  final CubeLook look;
+  final TurnSpeed turnSpeed;
+  final bool haptics;
+
+  SettingsState copyWith({
+    AppLanguage? language,
+    ThemeMode? themeMode,
+    CubeLook? look,
+    TurnSpeed? turnSpeed,
+    bool? haptics,
+  }) => SettingsState(
+    language: language ?? this.language,
+    themeMode: themeMode ?? this.themeMode,
+    look: look ?? this.look,
+    turnSpeed: turnSpeed ?? this.turnSpeed,
+    haptics: haptics ?? this.haptics,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'language': language.name,
+    'themeMode': themeMode.name,
+    'look': look.name,
+    'turnSpeed': turnSpeed.name,
+    'haptics': haptics,
+  };
+}
