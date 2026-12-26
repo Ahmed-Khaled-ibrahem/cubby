@@ -20,7 +20,6 @@ class ScanState {
     this.isFaceSeen = false,
     this.isAutomatic = false,
     this.isBusy = false,
-    this.photoFailed = false,
     this.result,
   });
 
@@ -30,8 +29,8 @@ class ScanState {
   /// The photo waiting for the user's approval.
   final FacePhoto? photo;
 
-  /// The color the middle of [photo] seems to have, if it isn't the expected
-  /// one.
+  /// The color the middle of the picture seems to have, if it clearly isn't
+  /// the expected one.
   final CubeFace? looksLike;
 
   /// Whether the live picture shows the side being scanned.
@@ -40,7 +39,6 @@ class ScanState {
   /// Whether [photo] was taken by the app and will be accepted by itself.
   final bool isAutomatic;
   final bool isBusy;
-  final bool photoFailed;
 
   /// The whole cube, once every side has been scanned.
   final Cube? result;

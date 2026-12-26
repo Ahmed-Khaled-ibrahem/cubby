@@ -533,7 +533,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanTip.
   ///
   /// In en, this message translates to:
-  /// **'Fill the grid with the cube and hold still. The photo is taken for you.'**
+  /// **'Fill the grid with the cube and hold still for a moment.'**
   String get scanTip;
 
   /// No description provided for @scanCheckPhoto.
@@ -571,12 +571,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Looks good'**
   String get scanAccept;
-
-  /// No description provided for @photoFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'The photo didn\'t work. Please try again.'**
-  String get photoFailed;
 
   /// No description provided for @cameraDenied.
   ///

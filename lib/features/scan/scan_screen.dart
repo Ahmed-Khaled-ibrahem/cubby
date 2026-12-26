@@ -23,7 +23,7 @@ class ScanScreen extends StatefulWidget {
 }
 
 class _ScanScreenState extends State<ScanScreen> {
-  Shoot? _shoot;
+  bool _isCameraReady = false;
 
   @override
   void initState() {
@@ -61,12 +61,12 @@ class _ScanScreenState extends State<ScanScreen> {
                     Expanded(
                       child: Center(
                         child: _Viewfinder(
-                          onCameraReady: (shoot) =>
-                              setState(() => _shoot = shoot),
+                          onCameraReady: (isReady) =>
+                              setState(() => _isCameraReady = isReady),
                         ),
                       ),
                     ),
-                    ScanControls(shoot: _shoot),
+                    ScanControls(isCameraReady: _isCameraReady),
                   ],
                 ),
               ),
@@ -87,11 +87,9 @@ class _Instructions extends StatelessWidget {
     final theme = Theme.of(context);
     final state = context.watch<ScanCubit>().state;
     final looksLike = state.looksLike;
-    final warning = state.photoFailed
-        ? l10n.photoFailed
-        : looksLike != null
-        ? l10n.scanWrongSide(_inSentence(l10n, looksLike))
-        : null;
+    final warning = looksLike == null
+        ? null
+        : l10n.scanWrongSide(_inSentence(l10n, looksLike));
     final tip = state.photo == null
         ? l10n.scanTip
         : state.isAutomatic
@@ -131,7 +129,7 @@ class _Instructions extends StatelessWidget {
 class _Viewfinder extends StatelessWidget {
   const _Viewfinder({required this.onCameraReady});
 
-  final ValueChanged<Shoot?> onCameraReady;
+  final ValueChanged<bool> onCameraReady;
 
   @override
   Widget build(BuildContext context) {

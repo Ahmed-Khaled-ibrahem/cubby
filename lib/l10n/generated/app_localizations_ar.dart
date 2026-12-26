@@ -256,8 +256,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get scanTip =>
-      'املأ الشبكة بالمكعب وثبّت يدك، وستُلتقط الصورة تلقائيًا.';
+  String get scanTip => 'املأ الشبكة بالمكعب وثبّت يدك لحظة.';
 
   @override
   String get scanCheckPhoto => 'هل كل ملصق داخل مربعه؟';
@@ -279,9 +278,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scanAccept => 'تبدو جيدة';
-
-  @override
-  String get photoFailed => 'لم تنجح الصورة. حاول مرة أخرى.';
 
   @override
   String get cameraDenied =>

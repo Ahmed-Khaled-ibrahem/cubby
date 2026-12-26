@@ -38,6 +38,15 @@ class LabColor {
   /// How colorful this is. Zero for grays.
   double get chroma => sqrt(a * a + b * b);
 
+  /// The kind of color as an angle in degrees, whatever its strength.
+  double get hue => atan2(b, a) * 180 / pi;
+
+  /// The angle between two hues, from 0 to 180.
+  double hueDifferenceTo(LabColor other) {
+    final difference = (hue - other.hue).abs();
+    return min(difference, 360 - difference);
+  }
+
   double distanceTo(LabColor other) {
     final dl = (lightness - other.lightness) * _lightnessWeight;
     final da = a - other.a;

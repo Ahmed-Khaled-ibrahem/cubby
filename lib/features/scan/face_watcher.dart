@@ -1,11 +1,11 @@
 import 'face_reading.dart';
 
-/// Decides when the live camera picture is good enough to take a photo.
+/// Decides when the live camera picture is good enough to keep.
 class FaceWatcher {
   /// How many frames in a row have to show the same side.
-  static const _steadyFrames = 5;
+  static const _steadyFrames = 3;
 
-  static const _steadyDifference = 25;
+  static const _steadyDifference = 30;
   static const _sameSideDifference = 60;
 
   FaceReading? _last;

@@ -14,8 +14,12 @@ class FaceReading {
   /// How much of a grid cell is sampled, to stay clear of the sticker's edges.
   static const _sampledPart = 0.4;
 
-  /// The largest difference between channels that still counts as one color.
-  static const _sameColor = 32;
+  /// The largest difference between channels within one sticker, which can have
+  /// soft reflections.
+  static const _sameSticker = 36;
+
+  /// The smallest difference between channels that shows a border.
+  static const _border = 24;
 
   /// The median color of each cell, in reading order.
   final List<Rgb> _stickers;
@@ -47,7 +51,7 @@ class FaceReading {
         image.at((left + x * cell).floor(), (top + y * cell).floor());
 
     final stickers = <Rgb>[];
-    var evenStickers = 0;
+    var evenStickers = 0; // The middle one isn't counted: it may have a logo.
     for (var i = 0; i < 9; i++) {
       final samples = [
         for (var row = 0; row <= detail; row++)
@@ -59,13 +63,12 @@ class FaceReading {
       ];
       final color = _median(samples);
       stickers.add(color);
-      final same = samples.where((s) => _difference(s, color) < _sameColor);
-      // The middle sticker may carry a logo.
-      if (i == 4 || same.length > samples.length * 0.8) evenStickers++;
+      final same = samples.where((s) => _difference(s, color) < _sameSticker);
+      if (i != 4 && same.length > samples.length * 0.75) evenStickers++;
     }
     return FaceReading._(
       stickers,
-      isFace: evenStickers == 9 && _borderCount(stickers, at) >= 11,
+      isFace: evenStickers >= 7 && _borderCount(stickers, at) >= 11,
     );
   }
 
@@ -100,19 +103,18 @@ class FaceReading {
     Rgb Function(double across, double along) at,
   ) {
     final (first, second) = stickers;
-    if (_difference(first, second) > _sameColor) return true;
-    var crossings = 0;
-    for (final along in const [-0.2, 0.0, 0.2]) {
-      for (var across = -0.2; across <= 0.2; across += 0.02) {
-        final color = at(across, along);
-        if (_difference(color, first) > _sameColor &&
-            _difference(color, second) > _sameColor) {
-          crossings++;
-          break;
-        }
+    if (_difference(first, second) > _border) return true;
+    for (var across = -0.2; across <= 0.2; across += 0.02) {
+      // A border is a line, while noise differs from point to point.
+      final color = _median([
+        for (var along = -0.24; along <= 0.24; along += 0.06) at(across, along),
+      ]);
+      if (_difference(color, first) > _border &&
+          _difference(color, second) > _border) {
+        return true;
       }
     }
-    return crossings >= 2;
+    return false;
   }
 
   static int _difference(Rgb a, Rgb b) =>

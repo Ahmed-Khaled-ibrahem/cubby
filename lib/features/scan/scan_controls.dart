@@ -6,17 +6,15 @@ import 'scan_cubit.dart';
 
 /// The shutter button, or the choice to keep the photo or take it again.
 class ScanControls extends StatelessWidget {
-  const ScanControls({super.key, required this.shoot});
+  const ScanControls({super.key, required this.isCameraReady});
 
-  /// Takes a photo. Null while the camera isn't ready.
-  final Shoot? shoot;
+  final bool isCameraReady;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final cubit = context.read<ScanCubit>();
     final state = context.watch<ScanCubit>().state;
-    final shoot = this.shoot;
     final isBusy = state.isBusy;
     return SizedBox(
       height: 72,
@@ -52,9 +50,7 @@ class ScanControls extends StatelessWidget {
                   tooltip: l10n.scanShoot,
                   iconSize: 36,
                   padding: const EdgeInsets.all(16),
-                  onPressed: shoot == null || isBusy
-                      ? null
-                      : () => cubit.capture(shoot),
+                  onPressed: isCameraReady && !isBusy ? cubit.capture : null,
                   icon: const Icon(Icons.camera_alt),
                 ),
                 const Spacer(),

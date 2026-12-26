@@ -4,13 +4,17 @@ import 'pixel_source.dart';
 
 /// Wraps a live camera frame, or returns null if its format isn't known.
 ///
-/// Frames can be sideways. That doesn't matter for finding a side of the cube,
-/// because the grid looks the same from every direction.
-PixelSource? cameraPixels(CameraImage frame) => switch (frame.format.group) {
-  ImageFormatGroup.bgra8888 => _BgraPixels(frame),
-  ImageFormatGroup.yuv420 when frame.planes.length == 3 => _YuvPixels(frame),
-  _ => null,
-};
+/// Android delivers frames the way the sensor is mounted, which is usually
+/// sideways. [sensorTurns] quarters clockwise make them upright.
+PixelSource? cameraPixels(CameraImage frame, {required int sensorTurns}) {
+  final pixels = switch (frame.format.group) {
+    ImageFormatGroup.bgra8888 => _BgraPixels(frame),
+    ImageFormatGroup.yuv420 when frame.planes.length == 3 => _YuvPixels(frame),
+    _ => null,
+  };
+  if (pixels == null || pixels.width <= pixels.height) return pixels;
+  return TurnedPixels(pixels, sensorTurns);
+}
 
 /// What iPhones deliver.
 class _BgraPixels implements PixelSource {
