@@ -4,7 +4,13 @@
 - [ ] Test everything on a real phone with a release build (`flutter run --release`): solving, scanning, lessons, voice and sounds.
 - [ ] Decide on the app ID `com.cubby.by.ahmed.cubby`. **It can never change after the first upload.**
 - [ ] Search both stores for the name "Cubby". The App Store refuses a name that is already taken.
-- [ ] Host `docs/privacy-policy-en.html` and `docs/privacy-policy-ar.html`, for example with GitHub Pages from the `docs` folder, and give each store language its own page.
+- [ ] Host the `docs` folder: push to GitHub, then in the repository's Settings, Pages, choose "Deploy from a branch", `main`, `/docs`. Give each store language its own pages:
+
+| | English | Arabic |
+|---|---|---|
+| Marketing | https://ahmed-khaled-ibrahem.github.io/cubby/marketing-en.html | https://ahmed-khaled-ibrahem.github.io/cubby/marketing-ar.html |
+| Support | https://ahmed-khaled-ibrahem.github.io/cubby/support-en.html | https://ahmed-khaled-ibrahem.github.io/cubby/support-ar.html |
+| Privacy | https://ahmed-khaled-ibrahem.github.io/cubby/privacy-policy-en.html | https://ahmed-khaled-ibrahem.github.io/cubby/privacy-policy-ar.html |
 
 ## Screenshots
 Take six on an iPhone in English and six in Arabic, and save them in `screenshots/raw/en` and `screenshots/raw/ar`:
@@ -37,7 +43,7 @@ Answers:
 - App privacy: data not collected.
 - Encryption: already answered in `Info.plist`.
 - Age rating: "none" to every question.
-- The page also needs a support address. The privacy page with your email can serve as one.
+- Support, marketing and privacy addresses: the table at the top.
 - Note for the reviewer: "To try the app without a cube, open Solve and tap the dice button at the top to fill in a random cube."
 
 ## Every update
