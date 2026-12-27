@@ -47,6 +47,7 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 /CLAUDE.md
+/Claude outputs/
 /secrets/
 
 # Made by store/tools/frame_screenshots.py
