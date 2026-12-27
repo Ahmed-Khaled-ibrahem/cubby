@@ -25,7 +25,10 @@ class Speaker(private val context: Context, messenger: BinaryMessenger) {
             "speak" -> {
                 val text = call.argument<String>("text")!!
                 val language = call.argument<String>("language")!!
-                withEngine { engine -> result.success(engine != null && speak(engine, text, language)) }
+                withEngine { engine ->
+                    val isSpoken = engine != null && speak(engine, text, language)
+                    result.success(if (isSpoken) "good" else "none")
+                }
             }
             "stop" -> {
                 engine?.stop()

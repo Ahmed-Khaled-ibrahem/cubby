@@ -154,6 +154,7 @@
   "scanGotIt": "Got it!",
   "readAloud": "Read aloud",
   "noVoice": "This phone has no offline voice for English. You can add one in the phone's text-to-speech settings.",
+  "betterVoice": "For a more natural voice, download a free one for English in the iPhone's Settings, under Accessibility, Spoken Content (or Read & Speak), Voices.",
   "turnCubeLeft": "Turn the whole cube a quarter to the left",
   "turnCubeRight": "Turn the whole cube a quarter to the right",
   "turnCubeAround": "Turn the whole cube to see its back",

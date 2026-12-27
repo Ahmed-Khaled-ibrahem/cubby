@@ -16,6 +16,9 @@ class SpeakButton extends StatefulWidget {
 }
 
 class _SpeakButtonState extends State<SpeakButton> {
+  /// The tip about better voices is shown once each time the app is used.
+  static bool _hasShownTip = false;
+
   bool _hasSpoken = false;
 
   @override
@@ -40,14 +43,19 @@ class _SpeakButtonState extends State<SpeakButton> {
     final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context);
     _hasSpoken = true;
-    final isSpoken = await Speaker.speak(
-      widget.text,
-      language: l10n.localeName,
-    );
-    if (isSpoken || !mounted) return;
+    final quality = await Speaker.speak(widget.text, language: l10n.localeName);
+    if (!mounted || quality == VoiceQuality.good) return;
+    final isBasic = quality == VoiceQuality.basic;
+    if (isBasic && _hasShownTip) return;
+    if (isBasic) _hasShownTip = true;
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(l10n.noVoice)));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(isBasic ? l10n.betterVoice : l10n.noVoice),
+          duration: const Duration(seconds: 8),
+        ),
+      );
   }
 
   @override

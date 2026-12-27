@@ -312,6 +312,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This phone has no offline voice for English. You can add one in the phone\'s text-to-speech settings.';
 
   @override
+  String get betterVoice =>
+      'For a more natural voice, download a free one for English in the iPhone\'s Settings, under Accessibility, Spoken Content (or Read & Speak), Voices.';
+
+  @override
   String get turnCubeLeft => 'Turn the whole cube a quarter to the left';
 
   @override

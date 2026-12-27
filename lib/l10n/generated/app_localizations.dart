@@ -632,6 +632,12 @@ abstract class AppLocalizations {
   /// **'This phone has no offline voice for English. You can add one in the phone\'s text-to-speech settings.'**
   String get noVoice;
 
+  /// No description provided for @betterVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'For a more natural voice, download a free one for English in the iPhone\'s Settings, under Accessibility, Spoken Content (or Read & Speak), Voices.'**
+  String get betterVoice;
+
   /// No description provided for @turnCubeLeft.
   ///
   /// In en, this message translates to:
