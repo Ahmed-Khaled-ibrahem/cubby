@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 /// What the app does with the user's data. The App Store requires this inside
-/// the app too. Keep it in line with `store/privacy-policy.html`.
+/// the app too. Keep it in line with the pages in `docs`.
 class PrivacyScreen extends StatelessWidget {
   const PrivacyScreen({super.key});
 
