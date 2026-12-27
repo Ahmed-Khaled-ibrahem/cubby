@@ -248,6 +248,24 @@ abstract class AppLocalizations {
   /// **'A click for every turn, and a tune when you solve the cube'**
   String get soundsHint;
 
+  /// No description provided for @privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacy;
+
+  /// No description provided for @privacyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cubby works completely offline. It does not collect, store or share any personal data, and it has no accounts, ads or tracking.\n\nCamera: when you scan your cube, the camera is only used to read its colors. The pictures stay in memory while you scan, are never saved, and never leave your phone.\n\nReading aloud: steps are read by your phone\'s own voice, using a voice that works offline.\n\nSaved on your phone: your settings and finished lessons. Cubby never sends them anywhere. If you use your phone\'s own backup, they may be part of it. Deleting the app deletes them from your phone.'**
+  String get privacyText;
+
+  /// No description provided for @licenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licenses'**
+  String get licenses;
+
   /// No description provided for @undo.
   ///
   /// In en, this message translates to:

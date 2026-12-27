@@ -86,6 +86,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'A click for every turn, and a tune when you solve the cube';
 
   @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get privacyText =>
+      'Cubby works completely offline. It does not collect, store or share any personal data, and it has no accounts, ads or tracking.\n\nCamera: when you scan your cube, the camera is only used to read its colors. The pictures stay in memory while you scan, are never saved, and never leave your phone.\n\nReading aloud: steps are read by your phone\'s own voice, using a voice that works offline.\n\nSaved on your phone: your settings and finished lessons. Cubby never sends them anywhere. If you use your phone\'s own backup, they may be part of it. Deleting the app deletes them from your phone.';
+
+  @override
+  String get licenses => 'Open-source licenses';
+
+  @override
   String get undo => 'Undo';
 
   @override

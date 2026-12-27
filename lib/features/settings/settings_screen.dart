@@ -7,6 +7,7 @@ import '../../cube_3d/cube_look.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'choice_setting.dart';
 import 'preferred_cube_view.dart';
+import 'privacy_screen.dart';
 import 'settings_cubit.dart';
 import 'settings_state.dart';
 
@@ -101,6 +102,20 @@ class _SettingsList extends StatelessWidget {
           subtitle: Text(l10n.soundsHint),
           value: settings.sounds,
           onChanged: cubit.setSounds,
+        ),
+        const Divider(),
+        ListTile(
+          title: Text(l10n.privacy),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const PrivacyScreen()),
+          ),
+        ),
+        ListTile(
+          title: Text(l10n.licenses),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () =>
+              showLicensePage(context: context, applicationName: 'Cubby'),
         ),
       ],
     );
