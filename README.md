@@ -1,4 +1,4 @@
-![Cubby: a 3x3 cube solver and teacher](store/graphics/feature-graphic-en.png)
+![Cubby: solve it, learn it. Three phones show the solution, coloring and lesson screens](docs/images/readme/banner-en.jpg)
 
 # Cubby
 
@@ -6,9 +6,18 @@
 
 `Flutter` `Dart` `Bloc / Cubit` `3D with Flutter GPU` `Camera` `Kotlin` `Swift` `RTL`
 
-| Solve | Color or scan | Learn | Play |
-| --- | --- | --- | --- |
-| ![Solving on the 3D cube](store/screenshots/google-play/en/1-solve.png) | ![Entering the colors](store/screenshots/google-play/en/2-colors.png) | ![The list of lessons](store/screenshots/google-play/en/3-learn.png) | ![Free play](store/screenshots/google-play/en/6-play.png) |
+[Website](https://ahmed-khaled-ibrahem.github.io/cubby/marketing-en.html) · [الموقع بالعربية](https://ahmed-khaled-ibrahem.github.io/cubby/marketing-ar.html)
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/readme/solve-en.jpg" width="32%" alt="Following a solution on the 3D cube">
+  <img src="docs/images/readme/colors-en.jpg" width="32%" alt="Coloring the cube by hand">
+  <img src="docs/images/readme/learn-en.jpg" width="32%" alt="The list of 8 lessons">
+  <img src="docs/images/readme/lesson-en.jpg" width="32%" alt="Reading a lesson">
+  <img src="docs/images/readme/play-en.jpg" width="32%" alt="Free play with the 3D cube">
+  <img src="docs/images/readme/home-en.jpg" width="32%" alt="The home screen">
+</p>
 
 ## Features
 
@@ -20,6 +29,21 @@
 - **Free play:** turn layers with a finger, scramble, undo, and get confetti for a solve.
 - **Made to fit:** light and dark themes, three cube styles, full right-to-left layout, and sound and vibration settings.
 - **Private:** no internet, accounts, ads or tracking. Camera pictures are never saved.
+
+## Arabic and dark theme
+
+Arabic is a full version of the app, not only translated text: the layout is mirrored, the lessons are written in Arabic, and steps are read aloud in Arabic. Both languages work in both themes.
+
+![Cubby in Arabic, with the dark theme](docs/images/readme/banner-ar.jpg)
+
+<p align="center">
+  <img src="docs/images/readme/solve-ar.jpg" width="32%" alt="Following a solution on the 3D cube, in Arabic and dark theme">
+  <img src="docs/images/readme/colors-ar.jpg" width="32%" alt="Coloring the cube by hand, in Arabic and dark theme">
+  <img src="docs/images/readme/learn-ar.jpg" width="32%" alt="The list of 8 lessons, in Arabic and dark theme">
+  <img src="docs/images/readme/lesson-ar.jpg" width="32%" alt="Reading a lesson, in Arabic and dark theme">
+  <img src="docs/images/readme/play-ar.jpg" width="32%" alt="Free play with the 3D cube, in Arabic and dark theme">
+  <img src="docs/images/readme/home-ar.jpg" width="32%" alt="The home screen, in Arabic and dark theme">
+</p>
 
 ## Interesting problems
 
