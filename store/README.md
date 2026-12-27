@@ -4,7 +4,7 @@
 - [ ] Test everything on a real phone with a release build (`flutter run --release`): solving, scanning, lessons, voice and sounds.
 - [ ] Decide on the app ID `com.cubby.by.ahmed.cubby`. **It can never change after the first upload.**
 - [ ] Search both stores for the name "Cubby". The App Store refuses a name that is already taken.
-- [ ] Put a public contact email in both `docs/privacy-policy-en.html` and `docs/privacy-policy-ar.html`, in place of `CONTACT_EMAIL`. Then host them, for example with GitHub Pages from the `docs` folder, and give each store language its own page.
+- [ ] Host `docs/privacy-policy-en.html` and `docs/privacy-policy-ar.html`, for example with GitHub Pages from the `docs` folder, and give each store language its own page.
 
 ## Screenshots
 Take six on the phone in English and six in Arabic, and save them in `screenshots/raw/en` and `screenshots/raw/ar`:
