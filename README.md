@@ -6,11 +6,9 @@
 
 `Flutter` `Dart` `Bloc / Cubit` `3D with Flutter GPU` `Camera` `Kotlin` `Swift` `RTL`
 
-<!-- When the screenshots are ready, remove this comment's first and last line.
-| Solve | Scan | Learn | Practice |
+| Solve | Color or scan | Learn | Play |
 | --- | --- | --- | --- |
-| ![Solve](store/screenshots/google-play/en/1-solve.png) | ![Scan](store/screenshots/google-play/en/2-scan.png) | ![Learn](store/screenshots/google-play/en/3-learn.png) | ![Practice](store/screenshots/google-play/en/5-practice.png) |
--->
+| ![Solving on the 3D cube](store/screenshots/google-play/en/1-solve.png) | ![Entering the colors](store/screenshots/google-play/en/2-colors.png) | ![The list of lessons](store/screenshots/google-play/en/3-learn.png) | ![Free play](store/screenshots/google-play/en/6-play.png) |
 
 ## Features
 

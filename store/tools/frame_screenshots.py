@@ -15,17 +15,17 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 FOLDER = Path(__file__).resolve().parent.parent / "screenshots"
 SIZES = {"google-play": (1080, 1920), "app-store": (1320, 2868)}
 
-# The phone's own status bar and navigation bar, as parts of the height.
-CROP_TOP = 0.04
+# The iPhone's own status bar and home indicator, as parts of the height.
+CROP_TOP = 0.072
 CROP_BOTTOM = 0.025
 
 CAPTIONS = {
-    "1-solve": ("Solve your cube, move by move", "حل مكعبك حركة بعد حركة"),
-    "2-scan": ("Scan it with your camera", "صوّره بالكاميرا"),
+    "1-solve": ("Solve it, move by move", "حل مكعبك حركة بعد حركة"),
+    "2-colors": ("Color your cube or scan it", "لوّن مكعبك أو صوّره"),
     "3-learn": ("Learn to solve it yourself", "تعلّم كيف تحله بنفسك"),
-    "4-teach": ("Every step explained", "كل خطوة مشروحة"),
-    "5-practice": ("Practice with hints", "تدرّب مع التلميحات"),
-    "6-play": ("Play with a real 3D cube", "العب بمكعب ثلاثي الأبعاد"),
+    "4-lesson": ("Short, clear lessons", "دروس قصيرة وواضحة"),
+    "5-home": ("Works fully offline", "يعمل دون إنترنت"),
+    "6-play": ("Play with a 3D cube", "العب بمكعب ثلاثي الأبعاد"),
 }
 
 PAGE = """<!DOCTYPE html><html dir="{direction}"><meta charset="utf-8"><style>

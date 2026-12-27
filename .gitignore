@@ -49,3 +49,5 @@ app.*.map.json
 /CLAUDE.md
 /secrets/
 
+# Made by store/tools/frame_screenshots.py
+/store/screenshots/app-store/

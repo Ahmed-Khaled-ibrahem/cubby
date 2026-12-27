@@ -7,13 +7,11 @@
 - [ ] Host `docs/privacy-policy-en.html` and `docs/privacy-policy-ar.html`, for example with GitHub Pages from the `docs` folder, and give each store language its own page.
 
 ## Screenshots
-Take six on the phone in English and six in Arabic, and save them in `screenshots/raw/en` and `screenshots/raw/ar`:
-`1-solve.png`, `2-scan.png`, `3-learn.png`, `4-teach.png`, `5-practice.png`, `6-play.png`.
-
-With the phone connected: `adb exec-out screencap -p > store/screenshots/raw/en/1-solve.png`
+Take six on an iPhone in English and six in Arabic, and save them in `screenshots/raw/en` and `screenshots/raw/ar`:
+`1-solve.png`, `2-colors.png`, `3-learn.png`, `4-lesson.png`, `5-home.png`, `6-play.png`.
 
 Then run `python3 store/tools/frame_screenshots.py`. It cuts off the status bar, adds captions and makes the right sizes for both stores.
-Look at the results: Apple doesn't accept screenshots that show an Android phone's bars.
+Look at the results: on a phone with a different status bar height, change `CROP_TOP`.
 
 ## Google Play
 1. Run `store/tools/create_upload_key.sh` once, in your own terminal. Back up the key and its password.
